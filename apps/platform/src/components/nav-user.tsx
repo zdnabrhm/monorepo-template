@@ -89,7 +89,7 @@ export function NavUser({
                 Settings
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => void signOut()}>
+              <DropdownMenuItem onSelect={() => void signOut()}>
                 <SignOutIcon />
                 Log out
               </DropdownMenuItem>

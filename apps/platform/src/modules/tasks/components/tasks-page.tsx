@@ -14,6 +14,7 @@ import {
 } from "@monorepo/ui/components/select";
 import { tasksQuery } from "../queries";
 import { TasksTable } from "./tasks-table";
+import { taskFilterSchema } from "../schema";
 import type { TaskListParams } from "../schema";
 
 const statusFilters = [
@@ -80,7 +81,7 @@ export function TasksPage() {
         <Select
           items={statusFilters}
           value={params.status}
-          onValueChange={(value) => change({ status: value ?? "all", page: 1 })}
+          onValueChange={(value) => change({ status: taskFilterSchema.parse(value), page: 1 })}
         >
           <SelectTrigger aria-label="Filter by status" className="w-40">
             <SelectValue />
