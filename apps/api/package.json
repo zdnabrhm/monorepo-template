@@ -7,7 +7,7 @@
     }
   },
   "scripts": {
-    "dev": "dotenv -e ../../.env -- tsx --conditions=development watch src/index.ts",
+    "dev": "dotenv -e ../../.env -- tsx watch --conditions=development src/index.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "start": "dotenv -e ../../.env -- node dist/index.js"
