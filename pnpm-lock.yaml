@@ -218,6 +218,9 @@ importers:
       '@hono/zod-validator':
         specifier: ^0.9.1
         version: 0.9.1(hono@5.0.3)(zod@4.6.7)
+      '@monorepo/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@t3-oss/env-core':
         specifier: 0.13.11
         version: 0.13.11(typescript@7.1.2)(zod@4.6.7)
@@ -230,9 +233,6 @@ importers:
       hono:
         specifier: ^5.0.3
         version: 5.0.3
-      postgres:
-        specifier: ^4.3.0
-        version: 4.3.0
       uuid:
         specifier: ^14.0.3
         version: 14.0.3
@@ -243,9 +243,6 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
-      drizzle-kit:
-        specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(postgres@4.3.0)(zod@4.6.7))
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
@@ -337,6 +334,28 @@ importers:
       vite:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
+
+  packages/db:
+    dependencies:
+      drizzle-orm:
+        specifier: 1.0.0-rc.6
+        version: 1.0.0-rc.6(@opentelemetry/api@1.9.1)(postgres@4.3.0)(zod@4.6.7)
+      postgres:
+        specifier: ^4.3.0
+        version: 4.3.0
+      uuid:
+        specifier: ^14.0.3
+        version: 14.0.3
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.12
+        version: 26.6.12
+      drizzle-kit:
+        specifier: 1.0.0-rc.6
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@opentelemetry/api@1.9.1)(postgres@4.3.0)(zod@4.6.7))
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
 
   packages/ui:
     dependencies:

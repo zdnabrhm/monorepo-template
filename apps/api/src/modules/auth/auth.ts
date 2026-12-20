@@ -1,9 +1,9 @@
+import * as schema from "@monorepo/db/schema/auth";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth";
 import { v7 as uuidv7 } from "uuid";
 
-import { db } from "../../db/client.js";
-import * as schema from "../../db/schema/auth.js";
+import { db } from "../../db.js";
 import { env } from "../../env.js";
 
 export const auth = betterAuth({

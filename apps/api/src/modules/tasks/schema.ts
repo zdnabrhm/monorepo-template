@@ -1,6 +1,5 @@
+import { taskStatus } from "@monorepo/db/schema/task";
 import { z } from "zod";
-
-import { taskStatus } from "../../db/schema/task.js";
 
 const status = z.enum(taskStatus.enumValues);
 
