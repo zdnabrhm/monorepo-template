@@ -3,6 +3,7 @@ import { useForm } from "@tanstack/react-form";
 import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
+import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
 import { Field, FieldError, FieldLabel } from "@monorepo/ui/components/field";
 import { Input } from "@monorepo/ui/components/input";
@@ -21,12 +22,8 @@ import { taskListSearchSchema, taskStatusSchema } from "../schema";
 import type { Task, TaskInput } from "../types";
 
 const taskSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(1, "Enter a title.")
-    .max(200, "Keep the title under 200 characters."),
-  description: z.string().max(2000, "Keep the description under 2000 characters."),
+  title: z.string().trim().min(1, "Enter a title.").max(200, "Use 200 characters or fewer."),
+  description: z.string().max(2000, "Use 2,000 characters or fewer."),
   status: taskStatusSchema,
 });
 
@@ -43,8 +40,9 @@ export function TaskForm({ task }: { task?: Task }) {
 
   const save = useMutation({
     mutationFn: (input: TaskInput) => (task ? updateTask(task.id, input) : createTask(input)),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: taskKeys.all });
+    onSuccess: async (saved) => {
+      queryClient.setQueryData(taskKeys.detail(saved.id), saved);
+      await queryClient.invalidateQueries({ queryKey: taskKeys.lists });
       await navigate({ to: "/tasks", search: (previous) => taskListSearchSchema.parse(previous) });
     },
   });
@@ -68,10 +66,10 @@ export function TaskForm({ task }: { task?: Task }) {
   });
 
   return (
-    <div className="w-full max-w-2xl">
+    <div className="w-full max-w-2xl min-w-0">
       <h1 className="mb-6 text-2xl font-semibold">{task ? "Edit task" : "New task"}</h1>
       <form
-        className="grid gap-6"
+        className="grid grid-cols-1 gap-6"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
@@ -87,26 +85,40 @@ export function TaskForm({ task }: { task?: Task }) {
                 <FieldLabel htmlFor={field.name}>Title</FieldLabel>
                 <Input
                   id={field.name}
+                  name={field.name}
+                  required
+                  onBlur={field.handleBlur}
+                  aria-describedby={invalid ? "title-error" : undefined}
                   value={field.state.value}
                   onChange={(event) => field.handleChange(event.target.value)}
                   aria-invalid={invalid}
                 />
-                {invalid && <FieldError errors={field.state.meta.errors} />}
+                {invalid && <FieldError id="title-error" errors={field.state.meta.errors} />}
               </Field>
             );
           }}
         </form.Field>
         <form.Field name="description">
-          {(field) => (
-            <Field>
-              <FieldLabel htmlFor={field.name}>Description</FieldLabel>
-              <Textarea
-                id={field.name}
-                value={field.state.value}
-                onChange={(event) => field.handleChange(event.target.value)}
-              />
-            </Field>
-          )}
+          {(field) => {
+            const invalid = field.state.meta.isTouched && !field.state.meta.isValid;
+
+            return (
+              <Field data-invalid={invalid}>
+                <FieldLabel htmlFor={field.name}>Description</FieldLabel>
+                <Textarea
+                  className="max-h-64"
+                  id={field.name}
+                  name={field.name}
+                  value={field.state.value}
+                  onBlur={field.handleBlur}
+                  onChange={(event) => field.handleChange(event.target.value)}
+                  aria-invalid={invalid}
+                  aria-describedby={invalid ? "description-error" : undefined}
+                />
+                {invalid && <FieldError id="description-error" errors={field.state.meta.errors} />}
+              </Field>
+            );
+          }}
         </form.Field>
         <form.Field name="status">
           {(field) => (
@@ -138,35 +150,36 @@ export function TaskForm({ task }: { task?: Task }) {
             {error}
           </p>
         )}
-        <div className="flex gap-2 pt-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() =>
-              void navigate(
-                task
-                  ? {
-                      to: "/tasks/$taskId",
-                      params: { taskId: task.id },
-                      search: (previous) => taskListSearchSchema.parse(previous),
-                    }
-                  : {
-                      to: "/tasks",
-                      search: (previous) => taskListSearchSchema.parse(previous),
-                    },
-              )
-            }
-          >
-            Cancel
-          </Button>
-          <form.Subscribe selector={(state) => state.isSubmitting}>
-            {(submitting) => (
-              <Button type="submit" disabled={submitting}>
-                {submitting ? "Saving..." : "Save task"}
+        <form.Subscribe selector={(state) => state.isSubmitting}>
+          {(submitting) => (
+            <div className="flex justify-end gap-2">
+              <Button
+                type="button"
+                disabled={submitting}
+                variant="outline"
+                onClick={() =>
+                  void navigate(
+                    task
+                      ? {
+                          to: "/tasks/$taskId",
+                          params: { taskId: task.id },
+                          search: (previous) => taskListSearchSchema.parse(previous),
+                        }
+                      : {
+                          to: "/tasks",
+                          search: (previous) => taskListSearchSchema.parse(previous),
+                        },
+                  )
+                }
+              >
+                Cancel
               </Button>
-            )}
-          </form.Subscribe>
-        </div>
+              <Button type="submit" disabled={submitting} aria-busy={submitting}>
+                <PendingLabel pending={submitting}>Save task</PendingLabel>
+              </Button>
+            </div>
+          )}
+        </form.Subscribe>
       </form>
     </div>
   );

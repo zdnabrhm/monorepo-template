@@ -28,7 +28,7 @@ export function NavUser({
     image?: string | null;
   };
 }) {
-  const { isMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
   const router = useRouter();
 
   const initials = user.name
@@ -58,7 +58,7 @@ export function NavUser({
               <AvatarImage src={user.image ?? undefined} alt={user.name} />
               <AvatarFallback>{initials}</AvatarFallback>
             </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
+            <div className="grid min-w-0 flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
               <span className="truncate text-xs">{user.email}</span>
             </div>
@@ -77,14 +77,16 @@ export function NavUser({
                     <AvatarImage src={user.image ?? undefined} alt={user.name} />
                     <AvatarFallback>{initials}</AvatarFallback>
                   </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
+                  <div className="grid min-w-0 flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-medium">{user.name}</span>
                     <span className="truncate text-xs font-normal">{user.email}</span>
                   </div>
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem render={<Link to="/settings" />}>
+              <DropdownMenuItem
+                render={<Link to="/settings" onClick={() => setOpenMobile(false)} />}
+              >
                 <GearIcon />
                 Settings
               </DropdownMenuItem>

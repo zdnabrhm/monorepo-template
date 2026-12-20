@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
 import {
   AlertDialog,
@@ -15,7 +16,6 @@ import {
 import { deleteTask } from "@/modules/tasks/api";
 import { TaskStatusBadge } from "@/modules/tasks/components/task-status-badge";
 import { taskKeys, taskQuery } from "@/modules/tasks/queries";
-import { taskListSearchSchema } from "@/modules/tasks/schema";
 import type { Task } from "@/modules/tasks/types";
 
 export const Route = createFileRoute("/_authenticated/tasks/$taskId/")({
@@ -27,7 +27,7 @@ function TaskDetailPage() {
   const task = useQuery(taskQuery(taskId));
 
   return (
-    <main className="flex flex-1 justify-center p-4">
+    <div className="flex min-w-0 flex-1 justify-center p-4 sm:p-6">
       {task.isPending ? (
         <p className="text-sm text-muted-foreground">Loading task...</p>
       ) : task.isError ? (
@@ -40,7 +40,7 @@ function TaskDetailPage() {
       ) : (
         <TaskDetail task={task.data} />
       )}
-    </main>
+    </div>
   );
 }
 
@@ -54,8 +54,9 @@ function TaskDetail({ task }: { task: Task }) {
   const remove = useMutation({
     mutationFn: () => deleteTask(task.id),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: taskKeys.all });
-      void navigate({ to: "/tasks", search: taskListSearchSchema.parse(search) });
+      await queryClient.invalidateQueries({ queryKey: taskKeys.lists });
+      await navigate({ to: "/tasks", search });
+      queryClient.removeQueries({ queryKey: taskKeys.detail(task.id) });
     },
   });
 
@@ -71,21 +72,15 @@ function TaskDetail({ task }: { task: Task }) {
   }
 
   return (
-    <div className="w-full max-w-2xl space-y-8">
+    <div className="w-full max-w-2xl min-w-0 space-y-8 wrap-anywhere">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-semibold break-words">{task.title}</h1>
+          <h1 className="text-2xl font-semibold">{task.title}</h1>
           <TaskStatusBadge status={task.status} />
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex shrink-0 gap-2">
           <Button
-            render={
-              <Link
-                to="/tasks/$taskId/edit"
-                params={{ taskId: task.id }}
-                search={taskListSearchSchema.parse(search)}
-              />
-            }
+            render={<Link to="/tasks/$taskId/edit" params={{ taskId: task.id }} search={search} />}
           >
             Edit
           </Button>
@@ -115,17 +110,19 @@ function TaskDetail({ task }: { task: Task }) {
       <AlertDialog
         open={confirming}
         onOpenChange={(open) => {
-          if (!open) {
+          if (!open && !remove.isPending) {
             setConfirming(false);
             setDeleteError(undefined);
           }
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent className="max-h-11/12 overflow-y-auto">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete task?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete &ldquo;{task.title}&rdquo;.
+              <span className="wrap-anywhere">
+                This will permanently delete &ldquo;{task.title}&rdquo;.
+              </span>
             </AlertDialogDescription>
           </AlertDialogHeader>
           {deleteError && (
@@ -134,9 +131,14 @@ function TaskDetail({ task }: { task: Task }) {
             </p>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction disabled={remove.isPending} onClick={() => void confirmDelete()}>
-              {remove.isPending ? "Deleting..." : "Delete"}
+            <AlertDialogCancel disabled={remove.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              aria-busy={remove.isPending}
+              disabled={remove.isPending}
+              onClick={() => void confirmDelete()}
+            >
+              <PendingLabel pending={remove.isPending}>Delete</PendingLabel>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

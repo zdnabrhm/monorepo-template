@@ -3,8 +3,8 @@ import { getTask, listTasks } from "./api";
 import type { TaskListParams } from "./types";
 
 export const taskKeys = {
-  all: ["tasks"] as const,
-  list: (params: TaskListParams) => ["tasks", params] as const,
+  lists: ["tasks", "list"] as const,
+  list: (params: TaskListParams) => [...taskKeys.lists, params] as const,
   detail: (id: string) => ["tasks", id] as const,
 };
 

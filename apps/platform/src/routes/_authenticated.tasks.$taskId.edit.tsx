@@ -14,7 +14,7 @@ function EditTaskPage() {
   const task = useQuery(taskQuery(taskId));
 
   return (
-    <main className="flex flex-1 justify-center p-4">
+    <div className="flex min-w-0 flex-1 justify-center p-4 sm:p-6">
       {task.isPending ? (
         <p className="text-sm text-muted-foreground">Loading task...</p>
       ) : task.isError ? (
@@ -27,6 +27,6 @@ function EditTaskPage() {
       ) : (
         <TaskForm task={task.data} />
       )}
-    </main>
+    </div>
   );
 }

@@ -1,8 +1,10 @@
 import { useForm } from "@tanstack/react-form";
-import { useDebouncedCallback } from "@tanstack/react-pacer";
-import { useQuery } from "@tanstack/react-query";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { useDebouncer } from "@tanstack/react-pacer";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Link, Navigate, createFileRoute } from "@tanstack/react-router";
 import { Button } from "@monorepo/ui/components/button";
+import { CaretLeftIcon, CaretRightIcon, PlusIcon } from "@phosphor-icons/react";
+import { Spinner } from "@monorepo/ui/components/spinner";
 import { Input } from "@monorepo/ui/components/input";
 import {
   Select,
@@ -32,9 +34,9 @@ function TasksPage() {
   const params = Route.useSearch();
   const navigate = Route.useNavigate();
   const form = useForm({ defaultValues: { search: params.search } });
-  const tasks = useQuery(tasksQuery(params));
+  const tasks = useQuery({ ...tasksQuery(params), placeholderData: keepPreviousData });
 
-  const changeSearch = useDebouncedCallback(
+  const changeSearch = useDebouncer(
     (search: string) => {
       void navigate({
         replace: true,
@@ -56,19 +58,37 @@ function TasksPage() {
     });
   }
 
-  const pageCount = Math.max(1, Math.ceil((tasks.data?.total ?? 0) / params.pageSize));
+  const total = tasks.data?.total ?? 0;
+  const pageCount = Math.max(1, Math.ceil(total / params.pageSize));
+
+  if (tasks.isSuccess && !tasks.isFetching && !tasks.isPlaceholderData && params.page > pageCount) {
+    return <Navigate to="/tasks" search={{ ...params, page: pageCount }} replace />;
+  }
+
+  function clearFilters() {
+    changeSearch.cancel();
+    form.reset({ search: "" });
+    change({ search: "", status: "all", page: 1 });
+  }
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-4">
+    <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Tasks</h1>
-        <Button render={<Link to="/tasks/new" search={params} />}>New task</Button>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-semibold">Tasks</h1>
+          {tasks.isFetching && <Spinner aria-label="Loading tasks" />}
+        </div>
+        <Button render={<Link to="/tasks/new" search={params} />}>
+          <PlusIcon data-icon="inline-start" />
+          New task
+        </Button>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center gap-2">
         <form.Field name="search">
           {(field) => (
             <Input
-              className="max-w-xs"
+              className="min-w-0 flex-1 sm:max-w-xs"
+              maxLength={200}
               type="search"
               placeholder="Search tasks"
               aria-label="Search tasks"
@@ -76,7 +96,7 @@ function TasksPage() {
               onChange={(event) => {
                 const search = event.target.value;
                 field.setValue(search, { dontUpdateMeta: true });
-                changeSearch(search);
+                changeSearch.maybeExecute(search);
               }}
             />
           )}
@@ -86,7 +106,7 @@ function TasksPage() {
           value={params.status}
           onValueChange={(value) => change({ status: taskFilterSchema.parse(value), page: 1 })}
         >
-          <SelectTrigger aria-label="Filter by status" className="w-40">
+          <SelectTrigger aria-label="Filter by status" className="w-34 shrink-0 sm:w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -100,9 +120,7 @@ function TasksPage() {
           </SelectContent>
         </Select>
       </div>
-      {tasks.isPending ? (
-        <p className="text-sm text-muted-foreground">Loading tasks...</p>
-      ) : tasks.isError ? (
+      {tasks.isError ? (
         <div role="alert" className="flex items-center gap-3 text-sm text-destructive">
           <span>{tasks.error.message}</span>
           <Button variant="outline" size="sm" onClick={() => void tasks.refetch()}>
@@ -111,33 +129,50 @@ function TasksPage() {
         </div>
       ) : (
         <>
-          <TasksTable tasks={tasks.data.items} params={params} onSort={sort} />
-          <div className="flex items-center justify-between text-sm">
-            <span>{tasks.data.total} tasks</span>
-            <div className="flex items-center gap-2">
-              <span>
-                Page {params.page} of {pageCount}
+          <TasksTable
+            tasks={tasks.data?.items}
+            params={params}
+            onSort={sort}
+            onClearFilters={clearFilters}
+            updating={tasks.isPlaceholderData}
+          />
+          {total > 0 && (
+            <nav
+              aria-label="Task pagination"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm tabular-nums sm:justify-between"
+            >
+              <span role="status" className="text-muted-foreground">
+                {total} {total === 1 ? "task" : "tasks"}
               </span>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={params.page <= 1}
-                onClick={() => change({ page: params.page - 1 })}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={params.page >= pageCount}
-                onClick={() => change({ page: params.page + 1 })}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
+              {pageCount > 1 && (
+                <div className="flex items-center gap-2">
+                  <span className="max-sm:order-last">
+                    Page {params.page} of {pageCount}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Previous"
+                    disabled={params.page <= 1 || tasks.isPlaceholderData}
+                    onClick={() => change({ page: params.page - 1 })}
+                  >
+                    <CaretLeftIcon />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Next"
+                    disabled={params.page >= pageCount || tasks.isPlaceholderData}
+                    onClick={() => change({ page: params.page + 1 })}
+                  >
+                    <CaretRightIcon />
+                  </Button>
+                </div>
+              )}
+            </nav>
+          )}
         </>
       )}
-    </main>
+    </div>
   );
 }
