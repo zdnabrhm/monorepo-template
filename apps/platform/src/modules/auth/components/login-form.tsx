@@ -5,14 +5,9 @@ import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { Alert, AlertDescription, AlertTitle } from "@monorepo/ui/components/alert";
+import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@monorepo/ui/components/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@monorepo/ui/components/card";
 import {
   Field,
   FieldDescription,
@@ -87,12 +82,9 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-xl">
-            {isSignUp ? "Create an account" : "Welcome back"}
+          <CardTitle>
+            <h1 className="text-xl">{isSignUp ? "Create an account" : "Welcome back"}</h1>
           </CardTitle>
-          <CardDescription>
-            {isSignUp ? "Enter your details to get started" : "Enter your email and password"}
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <form
@@ -130,8 +122,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
                           autoComplete="name"
                           aria-required="true"
                           aria-invalid={isInvalid}
+                          aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                         />
-                        {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                        {isInvalid && (
+                          <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                        )}
                       </Field>
                     );
                   }}
@@ -155,8 +150,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
                         autoComplete="email"
                         aria-required="true"
                         aria-invalid={isInvalid}
+                        aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                       />
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      {isInvalid && (
+                        <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                      )}
                     </Field>
                   );
                 }}
@@ -178,8 +176,11 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
                         autoComplete={isSignUp ? "new-password" : "current-password"}
                         aria-required="true"
                         aria-invalid={isInvalid}
+                        aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                       />
-                      {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                      {isInvalid && (
+                        <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                      )}
                     </Field>
                   );
                 }}
@@ -187,17 +188,26 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
               <Field>
                 <form.Subscribe selector={(state) => state.isSubmitting}>
                   {(isSubmitting) => (
-                    <Button type="submit" disabled={isSubmitting}>
-                      {isSubmitting ? "Please wait..." : isSignUp ? "Sign up" : "Login"}
-                    </Button>
+                    <>
+                      <Button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+                        <PendingLabel pending={isSubmitting}>
+                          {isSignUp ? "Sign up" : "Sign in"}
+                        </PendingLabel>
+                      </Button>
+                      <FieldDescription className="text-center">
+                        {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
+                        <Button
+                          type="button"
+                          disabled={isSubmitting}
+                          variant="link"
+                          onClick={changeMode}
+                        >
+                          {isSignUp ? "Sign in" : "Sign up"}
+                        </Button>
+                      </FieldDescription>
+                    </>
                   )}
                 </form.Subscribe>
-                <FieldDescription className="text-center">
-                  {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
-                  <Button type="button" variant="link" onClick={changeMode}>
-                    {isSignUp ? "Login" : "Sign up"}
-                  </Button>
-                </FieldDescription>
               </Field>
             </FieldGroup>
           </form>

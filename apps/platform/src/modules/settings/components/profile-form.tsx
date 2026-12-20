@@ -4,10 +4,10 @@ import { useRouter } from "@tanstack/react-router";
 import { z } from "zod";
 import { CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
 import { Alert, AlertDescription, AlertTitle } from "@monorepo/ui/components/alert";
+import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@monorepo/ui/components/field";
 import { Input } from "@monorepo/ui/components/input";
-import { Spinner } from "@monorepo/ui/components/spinner";
 
 import { authClient } from "@/modules/auth/auth-client";
 
@@ -59,6 +59,10 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
   return (
     <form
       className="flex flex-col gap-4"
+      onChange={() => {
+        setSuccess(false);
+        setError(undefined);
+      }}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -66,19 +70,6 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
         void form.handleSubmit();
       }}
     >
-      {error && (
-        <Alert variant="destructive">
-          <XCircleIcon aria-hidden="true" />
-          <AlertTitle>Unable to update your profile</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      )}
-      {success && (
-        <Alert>
-          <CheckCircleIcon aria-hidden="true" />
-          <AlertTitle>Profile updated</AlertTitle>
-        </Alert>
-      )}
       <FieldGroup>
         <form.Field name="name">
           {(field) => {
@@ -96,8 +87,11 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
                   autoComplete="name"
                   aria-required="true"
                   aria-invalid={isInvalid}
+                  aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                 />
-                {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                {isInvalid && (
+                  <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                )}
               </Field>
             );
           }}
@@ -120,8 +114,11 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
                   autoComplete="email"
                   aria-required="true"
                   aria-invalid={isInvalid}
+                  aria-describedby={isInvalid ? `${field.name}-error` : undefined}
                 />
-                {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                {isInvalid && (
+                  <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                )}
               </Field>
             );
           }}
@@ -138,19 +135,25 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
       >
         {({ canSubmit, isSubmitting, hasChanges }) => (
           <div className="flex justify-end">
-            <Button type="submit" disabled={!canSubmit || !hasChanges}>
-              {isSubmitting ? (
-                <>
-                  <Spinner data-icon="inline-start" />
-                  Saving...
-                </>
-              ) : (
-                "Save profile"
-              )}
+            <Button type="submit" aria-busy={isSubmitting} disabled={!canSubmit || !hasChanges}>
+              <PendingLabel pending={isSubmitting}>Save profile</PendingLabel>
             </Button>
           </div>
         )}
       </form.Subscribe>
+      {error && (
+        <Alert variant="destructive">
+          <XCircleIcon aria-hidden="true" />
+          <AlertTitle>Unable to update your profile</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+      {success && (
+        <Alert role="status">
+          <CheckCircleIcon aria-hidden="true" />
+          <AlertTitle>Profile updated</AlertTitle>
+        </Alert>
+      )}
     </form>
   );
 }

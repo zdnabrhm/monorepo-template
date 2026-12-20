@@ -24,8 +24,8 @@ function AuthenticatedLayout() {
   return (
     <SidebarProvider>
       <AppSidebar user={session.user} />
-      <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
+      <SidebarInset className="min-w-0">
+        <header className="flex h-14 shrink-0 items-center gap-3 border-b px-4 sm:px-6">
           <SidebarTrigger className="-ml-1" />
           <Breadcrumbs />
         </header>

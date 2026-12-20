@@ -43,16 +43,24 @@ export function Breadcrumbs() {
   }
 
   return (
-    <Breadcrumb>
-      <BreadcrumbList>
+    <Breadcrumb className="min-w-0">
+      <BreadcrumbList className="flex-nowrap">
         {crumbs.map((crumb, index) => (
           <Fragment key={crumb.id}>
             {index > 0 && <BreadcrumbSeparator />}
-            <BreadcrumbItem>
+            <BreadcrumbItem className="min-w-0 first:shrink-0">
               {index === crumbs.length - 1 ? (
-                <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
+                <BreadcrumbPage className="min-w-0">
+                  <span className="block truncate" title={crumb.label}>
+                    {crumb.label}
+                  </span>
+                </BreadcrumbPage>
               ) : (
-                <BreadcrumbLink render={<Link to={crumb.pathname} />}>{crumb.label}</BreadcrumbLink>
+                <BreadcrumbLink className="min-w-0" render={<Link to={crumb.pathname} search />}>
+                  <span className="block truncate" title={crumb.label}>
+                    {crumb.label}
+                  </span>
+                </BreadcrumbLink>
               )}
             </BreadcrumbItem>
           </Fragment>
