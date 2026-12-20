@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "dotenv -e ../../.env -- vite dev",
+    "dev": "vite dev",
     "generate-routes": "tsr generate",
     "typecheck": "tsc --noEmit",
-    "build": "dotenv -e ../../.env -- vite build",
-    "preview": "dotenv -e ../../.env -- vite preview",
-    "start": "dotenv -e ../../.env -- vite preview"
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite preview"
   },
   "dependencies": {
     "@monorepo/api": "workspace:*",
