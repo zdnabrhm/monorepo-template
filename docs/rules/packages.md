@@ -13,7 +13,7 @@
 - `packages/ui` is the sole boundary for shadcn/ui components, Base UI primitives, and `@ui-sdk/*`.
 - Export components directly via `./components/*`, hooks via `./hooks/*`, utilities via `./lib/*`, and styles via `./globals.css`. Do not add barrel files.
 - Keep theme tokens and semantic color variables in `packages/ui/src/styles/globals.css` so apps never need raw color values.
-- `oxlint.config.ts` ignores `packages/ui/src/**` so generated shadcn components stay untouched without lint overrides; do not extend that ignore pattern to `apps/*`.
+- `oxlint.config.ts` and `.oxfmtrc.json` ignore `packages/ui/src/**` so generated shadcn components stay untouched without lint or formatting churn; do not extend that ignore pattern to `apps/*`.
 
 ## `tooling/oxlint`
 
