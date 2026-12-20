@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getTask, listTasks } from "./api";
-import type { TaskListParams } from "./schema";
+import type { TaskListParams } from "./types";
 
 export const taskKeys = {
   all: ["tasks"] as const,

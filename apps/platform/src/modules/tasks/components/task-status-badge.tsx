@@ -1,6 +1,6 @@
 import { Badge } from "@monorepo/ui/components/badge";
 import { statusLabels } from "../schema";
-import type { TaskStatus } from "../schema";
+import type { TaskStatus } from "../types";
 
 type BadgeVariant = NonNullable<React.ComponentProps<typeof Badge>["variant"]>;
 

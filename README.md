@@ -1,99 +1,46 @@
 # Monorepo Template
 
-This template has a signed-in task CRUD example at `/tasks`.
+Full-stack TypeScript monorepo template using Hono, Drizzle (PostgreSQL), Better Auth, React, TanStack Router/Query/Form/Table, and shadcn/ui. Includes a signed-in task CRUD example at `/tasks`.
 
-## Project structure
+## Quick start
 
-```
-.
-├── apps/
-│   ├── api/
-│   │   └── src/
-│   │       ├── app.ts                      # mounts CORS, Better Auth, and task routes
-│   │       ├── db.ts                       # instantiates @monorepo/db with env.DATABASE_URL
-│   │       ├── index.ts                    # @hono/node-server entrypoint
-│   │       ├── env.ts
-│   │       ├── lib/
-│   │       │   └── errors.ts               # ApiError, validationError, handleError
-│   │       └── modules/
-│   │           ├── auth/
-│   │           │   ├── auth.ts             # Better Auth config: Drizzle adapter, UUID v7 IDs, immediate unverified email changes
-│   │           │   └── require-session.ts  # middleware: sets userId or throws 401
-│   │           └── tasks/
-│   │               ├── router.ts           # CRUD endpoints, zValidator on each route
-│   │               ├── schema.ts           # Zod: list query, create/update bodies
-│   │               └── service.ts          # Drizzle queries, scoped by userId
-│   └── platform/
-│       ├── index.html
-│       ├── vite.config.ts
-│       ├── tsr.config.json
-│       └── src/
-│           ├── main.tsx
-│           ├── router.tsx
-│           ├── query-client.ts
-│           ├── env.ts
-│           ├── components/                 # app shell
-│           │   ├── app-sidebar.tsx
-│           │   ├── breadcrumbs.tsx
-│           │   └── nav-user.tsx
-│           ├── modules/
-│           │   ├── auth/
-│           │   │   ├── auth-client.ts      # Better Auth React client
-│           │   │   └── login-form.tsx
-│           │   ├── settings/
-│           │   │   └── components/
-│           │   │       ├── settings-page.tsx        # profile, password sections
-│           │   │       ├── profile-form.tsx         # authClient.changeEmail + updateUser, saves only changed fields
-│           │   │       └── change-password-form.tsx # authClient.changePassword, revokes other sessions
-│           │   └── tasks/
-│           │       ├── api.ts              # typed Hono client from AppType, error parsing
-│           │       ├── queries.ts          # TanStack Query keys and queryOptions
-│           │       ├── schema.ts           # status enum, search schema, Task types
-│           │       └── components/
-│           │           ├── tasks-page.tsx      # list: filters, search, pagination
-│           │           ├── tasks-table.tsx     # Base Data Table
-│           │           ├── task-detail-page.tsx
-│           │           ├── task-form.tsx       # shared by new and edit
-│           │           ├── new-task-page.tsx
-│           │           ├── edit-task-page.tsx
-│           │           └── task-status-badge.tsx
-│           └── routes/
-│               ├── __root.tsx              # root layout, TanStack devtools
-│               ├── login.tsx               # redirects to / when signed in
-│               ├── _authenticated.tsx                      # session guard + sidebar layout
-│               ├── _authenticated.index.tsx                # dashboard
-│               ├── _authenticated.settings.tsx             # renders SettingsPage
-│               ├── _authenticated.tasks.tsx                # validates search params via taskListSearchSchema
-│               ├── _authenticated.tasks.index.tsx          # renders TasksPage
-│               ├── _authenticated.tasks.new.tsx            # renders NewTaskPage
-│               ├── _authenticated.tasks.$taskId.tsx        # prefetches task for breadcrumb
-│               ├── _authenticated.tasks.$taskId.index.tsx  # renders TaskDetailPage
-│               └── _authenticated.tasks.$taskId.edit.tsx   # renders EditTaskPage
-├── packages/
-│   ├── db/
-│   │   ├── drizzle/                        # Drizzle migrations
-│   │   ├── drizzle.config.ts
-│   │   └── src/
-│   │       ├── index.ts                    # createDb factory and Database type
-│   │       ├── relations.ts                # Drizzle v2 relations
-│   │       └── schema/
-│   │           ├── auth.ts                 # user, session, account, verification tables
-│   │           └── task.ts                 # task table, task_status enum
-│   └── ui/
-│       └── src/
-│           ├── components/                 # shadcn/ui library (button, table, form, ...)
-│           ├── hooks/
-│           │   └── use-mobile.ts
-│           ├── lib/
-│           │   └── utils.ts
-│           └── styles/
-│               └── globals.css
-└── tools/
-    └── oxlint/
-```
+1. Install dependencies:
 
-- Every task query in `apps/api` uses the current session's user ID. The TanStack Router routes in `apps/platform/src/routes` only connect the URL to the module.
-- `apps/api/src/lib/errors.ts` defines the JSON error format for application routes: `{ "error": { "code": "...", "message": "..." } }`. Validation errors also include `issues`.
-- Better Auth and task primary keys use UUID v7.
+   ```bash
+   pnpm install
+   ```
 
-Run `pnpm db:up` and `pnpm db:migrate` before `pnpm dev`. The initial migration creates the Better Auth and task tables. Better Auth and task IDs use UUID v7.
+2. Create `.env` from `.env.example`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Start PostgreSQL and run migrations:
+
+   ```bash
+   pnpm db:up
+   pnpm db:migrate
+   ```
+
+4. Start the development servers:
+
+   ```bash
+   pnpm dev
+   ```
+
+## Common commands
+
+- `pnpm dev`: run API and platform dev servers
+- `pnpm build`: build all workspaces
+- `pnpm format` / `pnpm format:fix`: check or fix formatting with Oxfmt
+- `pnpm lint` / `pnpm lint:fix`: run Oxlint
+- `pnpm typecheck`: typecheck all workspaces
+- `pnpm db:generate` / `pnpm db:migrate`: generate and apply Drizzle migrations
+
+## Documentation
+
+- `AGENTS.md`: constraints and documentation workflow for contributors and agents
+- `docs/rules/`: architecture, backend, frontend, and package rules
+- `docs/decision/`: engineering decision records (ADRs)
+- `docs/product/`: product decisions

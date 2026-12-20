@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@monorepo/ui/components/table";
-import type { Task, TaskListParams } from "../schema";
+import type { Task, TaskListParams } from "../types";
 import { TaskStatusBadge } from "./task-status-badge";
 
 const features = tableFeatures({});
