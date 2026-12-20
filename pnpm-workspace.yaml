@@ -5,3 +5,17 @@ packages:
 allowBuilds:
   esbuild: true
   msw: false
+
+permissions:
+  "@tanstack/devtools-vite":
+    skills: false
+  "@tanstack/react-router":
+    skills: [react-router, router-query]
+  "@tanstack/react-table":
+    skills: [getting-started, table-state]
+  "@tanstack/router-plugin":
+    skills: false
+  "@ui-sdk/core":
+    skills: true
+  drizzle-kit:
+    skills: true
