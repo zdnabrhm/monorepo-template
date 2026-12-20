@@ -21,13 +21,19 @@
     "format:fix": "oxfmt .",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck && tsc --noEmit -p e2e/tsconfig.json",
+    "test": "turbo test",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "^0.3.0",
+    "@playwright/test": "^1.66.1",
     "@shadcn/lint": "0.2.5",
+    "@types/node": "^26.6.12",
     "oxfmt": "^0.83.0",
     "oxlint": "~1.98.0",
+    "postgres": "^4.3.0",
     "tsrs": "^7.1.0",
     "turbo": "^2.11.17",
     "typescript": "~7.1.2"

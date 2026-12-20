@@ -29,4 +29,6 @@ Run the checks relevant to your changes before finishing:
 - `pnpm format` (or `pnpm format:fix`)
 - `pnpm lint`
 - `pnpm typecheck`
+- `pnpm test`
+- `pnpm test:e2e`
 - `pnpm build`
