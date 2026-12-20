@@ -70,7 +70,7 @@ export function ChangePasswordForm() {
         </Alert>
       )}
       {success && (
-        <Alert variant="success">
+        <Alert>
           <CheckCircleIcon aria-hidden="true" />
           <AlertTitle>Password changed</AlertTitle>
         </Alert>

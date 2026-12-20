@@ -15,7 +15,7 @@ Read the relevant docs before proposing changes or editing code:
 
 - Do not add code comments anywhere outside `packages/ui/src/**` (`zstack/no-comments`).
 - Do not add barrel files (`zstack/no-barrel-file`).
-- Do not import Base UI directly or use native UI primitives outside `packages/ui` (`zstack/no-base-ui-outside-ui`, `zstack/no-native-primitives`).
+- Do not import `@ui-sdk/*`, `@shadcn/react`, or Base UI directly, or use native UI primitives outside `packages/ui` (`zstack/no-base-ui-outside-ui`, `zstack/no-native-primitives`).
 - Do not bypass `@shadcn/lint` rules (`no-restyle`, `no-raw-colors`, `no-arbitrary-values`, `no-inline-styles`, `require-static-classes`).
 - Do not edit generated files by hand (`apps/platform/src/routeTree.gen.ts` or applied Drizzle migrations in `packages/db/drizzle/`).
 - Keep all `apps/platform/src/routes/` files flat; pages live in `routes/`, while `modules/:name/` holds reusable/domain code.

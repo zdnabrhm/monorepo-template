@@ -1,15 +1,17 @@
 const filePath = (context) => String(context.filename ?? "").replaceAll("\\", "/");
 
+const RESTRICTED_PREFIXES = ["@base-ui/react", "@ui-sdk/", "@shadcn/react"];
+
 const noBaseUiOutsideUi = {
   meta: {
     type: "suggestion",
     docs: {
       description:
-        "Only the UI primitives layer (packages/ui/ or src/components/) may import @base-ui/react.",
+        "Only the UI primitives layer (packages/ui/ or src/components/) may import @base-ui/react, @ui-sdk/*, or @shadcn/react.",
     },
     messages: {
       noBaseUiOutsideUi:
-        "Import Base UI through your shared UI wrapper. Only packages/ui/ or src/components/ may import @base-ui/react.",
+        "Import UI primitives through your shared UI wrapper. Only packages/ui/ or src/components/ may import @base-ui/react, @ui-sdk/*, or @shadcn/react.",
     },
     schema: [],
   },
@@ -18,7 +20,12 @@ const noBaseUiOutsideUi = {
       ImportDeclaration(node) {
         const source = node.source?.value;
 
-        if (typeof source !== "string" || !source.startsWith("@base-ui/react")) return;
+        if (
+          typeof source !== "string" ||
+          !RESTRICTED_PREFIXES.some((prefix) => source.startsWith(prefix))
+        ) {
+          return;
+        }
 
         const file = filePath(context);
 

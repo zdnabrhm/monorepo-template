@@ -5,9 +5,9 @@ import type { TaskStatus } from "../types";
 type BadgeVariant = NonNullable<React.ComponentProps<typeof Badge>["variant"]>;
 
 const statusVariants: Record<TaskStatus, BadgeVariant> = {
-  todo: "secondary",
-  in_progress: "info",
-  done: "success",
+  todo: "outline",
+  in_progress: "secondary",
+  done: "default",
 };
 
 export function TaskStatusBadge({ status }: { status: TaskStatus }) {

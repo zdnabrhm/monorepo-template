@@ -18,6 +18,6 @@
     "ui": "@monorepo/ui/components"
   },
   "rtl": false,
-  "menuColor": "inverted",
-  "menuAccent": "bold"
+  "menuColor": "default",
+  "menuAccent": "subtle"
 }
