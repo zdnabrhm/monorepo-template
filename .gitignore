@@ -16,7 +16,7 @@ dist-ssr/
 __unconfig*
 
 # Environment and local files
-.env*
+.env
 *.local
 todos.json
 
