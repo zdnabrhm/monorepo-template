@@ -18,7 +18,7 @@ import { Textarea } from "@monorepo/ui/components/textarea";
 import { createTask, updateTask } from "../api";
 import { taskKeys } from "../queries";
 import { taskListSearchSchema, taskStatusSchema } from "../schema";
-import type { Task, TaskInput } from "../schema";
+import type { Task, TaskInput } from "../types";
 
 const taskSchema = z.object({
   title: z

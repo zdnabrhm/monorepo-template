@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { LoginForm } from "@/modules/auth/login-form";
+import { LoginForm } from "@/modules/auth/components/login-form";
 import { authClient } from "@/modules/auth/auth-client";
 
 export const Route = createFileRoute("/login")({

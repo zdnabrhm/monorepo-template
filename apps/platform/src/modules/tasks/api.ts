@@ -4,7 +4,7 @@ import { hc } from "hono/client";
 import type { InferRequestType } from "hono/client";
 import type { z } from "zod";
 import { taskErrorSchema } from "./schema";
-import type { TaskInput, TaskListParams } from "./schema";
+import type { TaskInput, TaskListParams } from "./types";
 
 const client = hc<AppType>(env.VITE_API_URL, {
   init: { credentials: "include" },
