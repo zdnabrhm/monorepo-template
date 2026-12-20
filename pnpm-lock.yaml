@@ -185,9 +185,9 @@ importers:
 
   .:
     devDependencies:
-      '@oxlint/plugins':
-        specifier: 1.98.0
-        version: 1.98.0
+      '@cloudflare/oxlint-config':
+        specifier: ^0.3.0
+        version: 0.3.0(oxlint@1.98.0)(tsrs@7.1.0)
       '@shadcn/lint':
         specifier: 0.2.5
         version: 0.2.5
@@ -197,6 +197,9 @@ importers:
       oxlint:
         specifier: ~1.98.0
         version: 1.98.0
+      tsrs:
+        specifier: ^7.1.0
+        version: 7.1.0
       turbo:
         specifier: ^2.11.17
         version: 2.11.17
@@ -625,6 +628,21 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
+  '@cloudflare/oxlint-config@0.3.0':
+    resolution: {integrity: sha512-Lvfa85b0LU0RSGxsQRBKRJT4OKsYbpyrvbDjebBRlEzZHzm6BlOnCYplUD9Pj9baA10XhKbrzFCkdJaFK8E3Ww==}
+    engines: {node: ^22.18.0 || >=24.0.0}
+    peerDependencies:
+      oxlint: ^1.94.0
+      tsrs: '>=7.1.0-beta.tsrs2'
+      vite-plus: '>=1.7.0'
+    peerDependenciesMeta:
+      oxlint:
+        optional: true
+      tsrs:
+        optional: true
+      vite-plus:
+        optional: true
+
   '@dotenvx/dotenvx@1.75.1':
     resolution: {integrity: sha512-/BITOC9dmS/edY2zQwZNicQ059O6RKabtQfyEafV0nGtfYRNHYy1DIPiYVcov40+tob9hfmBnbR963dS+EQ1DQ==}
     hasBin: true
@@ -986,6 +1004,31 @@ packages:
 
   '@neodrag/core@3.0.0-next.11':
     resolution: {integrity: sha512-3WQWxyrbxiaK9zS5JU2wJsW2gpoQlZBXVghduBh61JpqaeE0T0cte8R0qYK2RuJo3J2TYQYqxO19CpG/C1i5eg==}
+
+  '@nkzw/eslint-plugin@3.0.0':
+    resolution: {integrity: sha512-J6Ms/OzUxx7BNBggCKOqFWbESgAJYjvXvekCjjpxVJA2fBv5xOsC5P+2WDYqQUMCvDOU3GxBgG/jrmbqf+/wQA==}
+    peerDependencies:
+      eslint: '>= 9'
+    peerDependenciesMeta:
+      eslint:
+        optional: true
+
+  '@nkzw/oxlint-config@4.2.1':
+    resolution: {integrity: sha512-I3AV7Bq8Ix4VoOj/u4BdBQOVcpEaKQe/jl/8djZXG5KYLG6/P9/eSQADKinj5NyAL6Eo9DRvU7frJi8jx47t6w==}
+    peerDependencies:
+      eslint-plugin-perfectionist: ^5.14.0
+      oxlint: '>=1.94.0'
+      tsrs: '>=0.25.0-ts7.1.0-beta || ^7.1.0-beta.tsrs2'
+      vite-plus: '>=1.7.0'
+    peerDependenciesMeta:
+      eslint-plugin-perfectionist:
+        optional: true
+      oxlint:
+        optional: true
+      tsrs:
+        optional: true
+      vite-plus:
+        optional: true
 
   '@noble/ciphers@2.5.0':
     resolution: {integrity: sha512-8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==}
@@ -1513,10 +1556,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@oxlint/plugins@1.98.0':
-    resolution: {integrity: sha512-yOZ4Fq7szYty3KwAYADr66WhT27kwK41U26WgV08pWkp27WZFtdjuwJSzzgp5bTmSQe/q9DA1MU0W+j+KbXtZw==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-
   '@phosphor-icons/react@2.1.10':
     resolution: {integrity: sha512-vt8Tvq8GLjheAZZYa+YG/pW7HDbov8El/MANW8pOAz4eGxrwhnbfrQZq0Cp4q8zBEu8NIhHdnr+r8thnfRSNYA==}
     engines: {node: '>=10'}
@@ -1966,6 +2005,58 @@ packages:
 
   '@ts-morph/common@0.29.1':
     resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
+
+  '@tsrs/darwin-arm64@7.1.0':
+    resolution: {integrity: sha512-n+Wyajwi6dKXjlyUS7Qh3LVUbJTgUEi1y6C+/s0hMt+zzq/E5F0gtqC8WhUHbxhJeYFR7XFD3TzZVO/hC6n3Qg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@tsrs/darwin-x64@7.1.0':
+    resolution: {integrity: sha512-wN2Rc18yxrbfIg6GEultdmr7pGNlQYFUElk/5vpqJ0lhfjgb0oUhKHlucjLkDlhP85KoNuU6ZhSBTAyi5qQB4g==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@tsrs/linux-arm64-gnu@7.1.0':
+    resolution: {integrity: sha512-/Ej76GLto1RIHJsQIKnkCqis0aIVi6BK0Y5WE+ZOAXCTlHiOOZFoQJP4BelIF5hM3wcO430xw/SkemjiuILPJw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-arm64-musl@7.1.0':
+    resolution: {integrity: sha512-ZK48+7ARSUJUQyEXZIPZb0lEYJa8sBkKOMzQybIxZg64yjFTvGomKb66n8dOJ+lywCm74J7SpJ3YxeZ5JTdqxA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/linux-x64-gnu@7.1.0':
+    resolution: {integrity: sha512-V7kG7ZCcySzxBL5pGMbUhJjCkKvWqWLsnLijMHaaXMxTRl233RS2uezDWQEQPfn+fBtPSXDMCDmifLVh9G0Tvg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@tsrs/linux-x64-musl@7.1.0':
+    resolution: {integrity: sha512-dWMDccdQ+/IRiwZ11dveCcTPSxAD+p97y8cYwa8gzolhITRUonSZeiHSZV5mTaCZ80yimL3BWWPjnAyMctFTrA==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@tsrs/win32-arm64@7.1.0':
+    resolution: {integrity: sha512-FNWE/8OiAMT/319tn12G2hPGETL9oVcJcK7E6KZg2JcQIntRaqrlhWgcSB3TRlYNN2WVqcTZPzKT3LCF/qfYPg==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@tsrs/win32-x64@7.1.0':
+    resolution: {integrity: sha512-t8CVwCVu05ytGwcYdUv488VlPK/bOIiyO/6M/HCXVrW6vB/g8Yu2V82tpiqDzrOwb3C3BcCkEHTcIUFJfvgnKQ==}
+    engines: {node: '>=16.20.0'}
+    cpu: [x64]
+    os: [win32]
 
   '@turbo/darwin-64@2.11.17':
     resolution: {integrity: sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q==}
@@ -2735,6 +2826,10 @@ packages:
   escalade@3.2.0:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
     engines: {node: '>=6'}
+
+  eslint-plugin-no-only-tests@3.4.0:
+    resolution: {integrity: sha512-4S3/9Nb7A2tiMcpzEQE9bQSlpeOz6WJkgryBuou/SA8W2x2c8Zf4j0NvTKBjv6qNhF9T79tmkecm/0CHqV0UGg==}
+    engines: {node: '>=5.0.0'}
 
   esprima@4.0.1:
     resolution: {integrity: sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==}
@@ -3519,6 +3614,11 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  tsrs@7.1.0:
+    resolution: {integrity: sha512-6jCusprYTL125HEU/mbIkbNgGSz7WUCS5Hc6hWdRMffyNhJLOp/C0g83wl6To6woL+zIc7PKpHbMWSkQU+1DFA==}
+    engines: {node: '>=16.20.0'}
+    hasBin: true
+
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
@@ -3953,6 +4053,16 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
+  '@cloudflare/oxlint-config@0.3.0(oxlint@1.98.0)(tsrs@7.1.0)':
+    dependencies:
+      '@nkzw/oxlint-config': 4.2.1(oxlint@1.98.0)(tsrs@7.1.0)
+    optionalDependencies:
+      oxlint: 1.98.0
+      tsrs: 7.1.0
+    transitivePeerDependencies:
+      - eslint
+      - eslint-plugin-perfectionist
+
   '@dotenvx/dotenvx@1.75.1':
     dependencies:
       '@dotenvx/primitives': 0.8.0
@@ -4248,6 +4358,18 @@ snapshots:
 
   '@neodrag/core@3.0.0-next.11': {}
 
+  '@nkzw/eslint-plugin@3.0.0': {}
+
+  '@nkzw/oxlint-config@4.2.1(oxlint@1.98.0)(tsrs@7.1.0)':
+    dependencies:
+      '@nkzw/eslint-plugin': 3.0.0
+      eslint-plugin-no-only-tests: 3.4.0
+    optionalDependencies:
+      oxlint: 1.98.0
+      tsrs: 7.1.0
+    transitivePeerDependencies:
+      - eslint
+
   '@noble/ciphers@2.5.0': {}
 
   '@noble/hashes@2.5.1': {}
@@ -4508,8 +4630,6 @@ snapshots:
 
   '@oxlint/binding-win32-x64-msvc@1.98.0':
     optional: true
-
-  '@oxlint/plugins@1.98.0': {}
 
   '@phosphor-icons/react@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -4933,6 +5053,30 @@ snapshots:
       minimatch: 11.0.18
       path-browserify: 1.0.1
       tinyglobby: 0.2.17
+
+  '@tsrs/darwin-arm64@7.1.0':
+    optional: true
+
+  '@tsrs/darwin-x64@7.1.0':
+    optional: true
+
+  '@tsrs/linux-arm64-gnu@7.1.0':
+    optional: true
+
+  '@tsrs/linux-arm64-musl@7.1.0':
+    optional: true
+
+  '@tsrs/linux-x64-gnu@7.1.0':
+    optional: true
+
+  '@tsrs/linux-x64-musl@7.1.0':
+    optional: true
+
+  '@tsrs/win32-arm64@7.1.0':
+    optional: true
+
+  '@tsrs/win32-x64@7.1.0':
+    optional: true
 
   '@turbo/darwin-64@2.11.17':
     optional: true
@@ -5388,6 +5532,8 @@ snapshots:
       '@esbuild/win32-x64': 0.28.2
 
   escalade@3.2.0: {}
+
+  eslint-plugin-no-only-tests@3.4.0: {}
 
   esprima@4.0.1: {}
 
@@ -6136,6 +6282,17 @@ snapshots:
       strip-bom: 3.0.0
 
   tslib@2.9.1: {}
+
+  tsrs@7.1.0:
+    optionalDependencies:
+      '@tsrs/darwin-arm64': 7.1.0
+      '@tsrs/darwin-x64': 7.1.0
+      '@tsrs/linux-arm64-gnu': 7.1.0
+      '@tsrs/linux-arm64-musl': 7.1.0
+      '@tsrs/linux-x64-gnu': 7.1.0
+      '@tsrs/linux-x64-musl': 7.1.0
+      '@tsrs/win32-arm64': 7.1.0
+      '@tsrs/win32-x64': 7.1.0
 
   tsx@4.23.16:
     dependencies:

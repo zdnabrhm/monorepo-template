@@ -2,7 +2,7 @@ import type { AppType } from "@monorepo/api/rpc";
 import { env } from "@/env";
 import { hc } from "hono/client";
 import type { InferRequestType } from "hono/client";
-import { z } from "zod";
+import type { z } from "zod";
 import { taskErrorSchema } from "./schema";
 import type { TaskInput, TaskListParams } from "./schema";
 
@@ -38,11 +38,15 @@ export async function listTasks(params: TaskListParams) {
     pageSize: String(params.pageSize),
   };
 
-  if (params.status !== "all") query.status = params.status;
+  if (params.status !== "all") {
+    query.status = params.status;
+  }
 
   const response = await client.api.tasks.$get({ query });
 
-  if (response.status !== 200) return throwRequestError(response);
+  if (response.status !== 200) {
+    return throwRequestError(response);
+  }
 
   return response.json();
 }
@@ -50,7 +54,9 @@ export async function listTasks(params: TaskListParams) {
 export async function getTask(id: string) {
   const response = await client.api.tasks[":id"].$get({ param: { id } });
 
-  if (response.status !== 200) return throwRequestError(response);
+  if (response.status !== 200) {
+    return throwRequestError(response);
+  }
 
   return response.json();
 }
@@ -58,7 +64,9 @@ export async function getTask(id: string) {
 export async function createTask(input: TaskInput) {
   const response = await client.api.tasks.$post({ json: input });
 
-  if (response.status !== 201) return throwRequestError(response);
+  if (response.status !== 201) {
+    return throwRequestError(response);
+  }
 
   return response.json();
 }
@@ -66,7 +74,9 @@ export async function createTask(input: TaskInput) {
 export async function updateTask(id: string, input: TaskInput) {
   const response = await client.api.tasks[":id"].$patch({ param: { id }, json: input });
 
-  if (response.status !== 200) return throwRequestError(response);
+  if (response.status !== 200) {
+    return throwRequestError(response);
+  }
 
   return response.json();
 }
@@ -74,5 +84,7 @@ export async function updateTask(id: string, input: TaskInput) {
 export async function deleteTask(id: string) {
   const response = await client.api.tasks[":id"].$delete({ param: { id } });
 
-  if (response.status !== 204) return throwRequestError(response);
+  if (response.status !== 204) {
+    return throwRequestError(response);
+  }
 }

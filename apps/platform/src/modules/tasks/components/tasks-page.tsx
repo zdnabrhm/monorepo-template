@@ -71,7 +71,6 @@ export function TasksPage() {
               value={field.state.value}
               onChange={(event) => {
                 const search = event.target.value;
-                // Let reactive defaultValues replace the draft after external URL changes.
                 field.setValue(search, { dontUpdateMeta: true });
                 changeSearch(search);
               }}

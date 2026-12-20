@@ -61,8 +61,8 @@ export function TaskForm({ task }: { task?: Task }) {
 
       try {
         await save.mutateAsync({ ...value, title: value.title.trim() });
-      } catch (cause) {
-        setError(cause instanceof Error ? cause.message : "Could not save task.");
+      } catch (error_) {
+        setError(error_ instanceof Error ? error_.message : "Could not save task.");
       }
     },
   });

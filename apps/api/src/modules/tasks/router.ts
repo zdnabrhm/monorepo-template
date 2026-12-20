@@ -21,7 +21,9 @@ export const taskRouter = new Hono<{ Variables: AuthVariables }>()
     const { id } = c.req.valid("param");
     const item = await getTask(c.get("userId"), id);
 
-    if (!item) throw new ApiError(404, "NOT_FOUND", "Task not found.");
+    if (!item) {
+      throw new ApiError(404, "NOT_FOUND", "Task not found.");
+    }
 
     return c.json(item);
   })
@@ -38,7 +40,9 @@ export const taskRouter = new Hono<{ Variables: AuthVariables }>()
       const { id } = c.req.valid("param");
       const item = await updateTask(c.get("userId"), id, c.req.valid("json"));
 
-      if (!item) throw new ApiError(404, "NOT_FOUND", "Task not found.");
+      if (!item) {
+        throw new ApiError(404, "NOT_FOUND", "Task not found.");
+      }
 
       return c.json(item);
     },
@@ -47,7 +51,9 @@ export const taskRouter = new Hono<{ Variables: AuthVariables }>()
     const { id } = c.req.valid("param");
     const deleted = await deleteTask(c.get("userId"), id);
 
-    if (!deleted) throw new ApiError(404, "NOT_FOUND", "Task not found.");
+    if (!deleted) {
+      throw new ApiError(404, "NOT_FOUND", "Task not found.");
+    }
 
     return c.body(null, 204);
   });

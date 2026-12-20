@@ -10,7 +10,7 @@ export async function listTasks(userId: string, query: ListTasksQuery) {
   const predicate = and(
     eq(task.userId, userId),
     status ? eq(task.status, status) : undefined,
-    search ? ilike(task.title, `%${search.replace(/[\\%_]/g, "\\$&")}%`) : undefined,
+    search ? ilike(task.title, `%${search.replaceAll(/[\\%_]/g, String.raw`\$&`)}%`) : undefined,
   );
 
   const sortColumns = { createdAt: task.createdAt, title: task.title, status: task.status };

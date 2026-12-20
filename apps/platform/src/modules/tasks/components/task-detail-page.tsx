@@ -121,7 +121,7 @@ function TaskDetail({ task }: { task: Task }) {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete task?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete "{task.title}".
+              This will permanently delete &ldquo;{task.title}&rdquo;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           {deleteError && (

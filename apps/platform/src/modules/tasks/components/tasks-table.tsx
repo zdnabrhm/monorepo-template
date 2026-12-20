@@ -18,7 +18,7 @@ const features = tableFeatures({});
 const helper = createColumnHelper<typeof features, Task>();
 
 type Props = {
-  tasks: Task[];
+  tasks: Array<Task>;
   params: TaskListParams;
   onSort: (sort: TaskListParams["sort"]) => void;
 };
@@ -27,8 +27,6 @@ export function TasksTable({ tasks, params, onSort }: Props) {
   const columns = helper.columns([
     helper.accessor("title", {
       header: () => <SortButton name="Title" column="title" params={params} onSort={onSort} />,
-      // Stretched link: covers the whole row so the row acts as a link while
-      // staying an anchor (middle-click, Cmd+click).
       cell: ({ row }) => (
         <Link
           to="/tasks/$taskId"
@@ -56,9 +54,6 @@ export function TasksTable({ tasks, params, onSort }: Props) {
 
   return (
     <div className="overflow-hidden rounded-md border">
-      {/* table-fixed: layout is content-independent so columns never shift;
-          the widthless title column absorbs the remaining space. The <col>s
-          follow the column order above. */}
       <Table className="table-fixed">
         <colgroup>
           <col />

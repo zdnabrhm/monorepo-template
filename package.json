@@ -24,10 +24,11 @@
     "typecheck": "turbo typecheck"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.98.0",
+    "@cloudflare/oxlint-config": "^0.3.0",
     "@shadcn/lint": "0.2.5",
     "oxfmt": "^0.83.0",
     "oxlint": "~1.98.0",
+    "tsrs": "^7.1.0",
     "turbo": "^2.11.17",
     "typescript": "~7.1.2"
   },

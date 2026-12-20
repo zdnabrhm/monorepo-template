@@ -6,9 +6,9 @@ import { queryClient } from "./query-client";
 import { router } from "./router";
 import "@monorepo/ui/globals.css";
 
-const rootElement = document.getElementById("app")!;
+const rootElement = document.getElementById("app");
 
-if (!rootElement.innerHTML) {
+if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
     <QueryClientProvider client={queryClient}>

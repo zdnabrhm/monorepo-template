@@ -17,7 +17,9 @@ export function validationError(
   result: { success: boolean; error?: z.core.$ZodError },
   c: Context,
 ) {
-  if (result.success) return;
+  if (result.success) {
+    return;
+  }
 
   return c.json(
     {
