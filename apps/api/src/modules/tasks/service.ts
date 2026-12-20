@@ -1,7 +1,7 @@
+import { task } from "@monorepo/db/schema/task";
 import { and, asc, count, desc, eq, ilike } from "drizzle-orm";
 
-import { db } from "../../db/client.js";
-import { task } from "../../db/schema/task.js";
+import { db } from "../../db.js";
 import type { CreateTaskInput, ListTasksQuery, UpdateTaskInput } from "./schema.js";
 
 export async function listTasks(userId: string, query: ListTasksQuery) {

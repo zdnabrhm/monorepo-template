@@ -6,7 +6,7 @@
     "coverage/**",
     ".pnpm-store/**",
     "**/routeTree.gen.ts",
-    "apps/api/drizzle/**",
+    "packages/db/drizzle/**",
     ".agents/skills/drizzle/**",
     ".claude/skills/drizzle/**"
   ],
