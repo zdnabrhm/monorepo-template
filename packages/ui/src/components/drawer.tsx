@@ -42,7 +42,6 @@ function Drawer({
   swipeDirection?: SwipeDirection;
 }) {
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0;
-
   const contextValue = React.useMemo(
     () => ({ hasSnapPoints, modal, showSwipeHandle, swipeDirection }),
     [hasSnapPoints, modal, showSwipeHandle, swipeDirection],
@@ -107,7 +106,6 @@ function DrawerContent({
   children?: React.ReactNode;
 }) {
   const { hasSnapPoints, modal, showSwipeHandle, swipeDirection } = useDrawer();
-
   const swipeAxis = swipeDirection === "down" || swipeDirection === "up" ? "y" : "x";
 
   return (

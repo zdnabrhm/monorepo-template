@@ -6,9 +6,7 @@ import { cn } from "cn";
 import { MinusIcon } from "@phosphor-icons/react";
 
 const REGEXP_ONLY_DIGITS = /^\d+$/;
-
 const REGEXP_ONLY_CHARS = /^[a-zA-Z]+$/;
-
 const REGEXP_ONLY_DIGITS_AND_CHARS = /^[a-zA-Z0-9]+$/;
 
 function InputOTP({

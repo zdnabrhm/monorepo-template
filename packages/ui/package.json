@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./globals.css": "./src/styles/globals.css",
+    "./lib/highlighter": "./src/lib/highlighter.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./components/*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts"
@@ -22,8 +23,9 @@
     "cn": "^0.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "recharts": "3.11.3",
+    "recharts": "3.8.0",
     "shadcn": "^4.24.1",
+    "shiki": "^4.6.1",
     "tw-animate-css": "^1.5.0",
     "zod": "^4.6.7"
   },

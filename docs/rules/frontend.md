@@ -23,6 +23,6 @@
 
 ## UI and styling
 
-- Import primitives from `@monorepo/ui/components/*`. Do not import Base UI directly or render raw native form primitives outside `packages/ui` (`zstack/no-base-ui-outside-ui`, `zstack/no-native-primitives`).
+- Import primitives from `@monorepo/ui/components/*`. Do not import `@ui-sdk/*`, `@shadcn/react`, or Base UI directly, or render raw native form primitives outside `packages/ui` (`zstack/no-base-ui-outside-ui`, `zstack/no-native-primitives`).
 - Follow `@shadcn/lint` rules enforced by `oxlint.config.ts`: no raw colors, no arbitrary Tailwind values, no inline styles, no dynamic class construction, and only layout classes when customizing `@monorepo/ui` components (`shadcn/no-restyle`).
 - Use `@phosphor-icons/react` for icons and `@tanstack/react-form` / `@tanstack/react-table` for forms and tables.

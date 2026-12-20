@@ -3,7 +3,6 @@
 import * as React from "react";
 import * as SelectPrimitive from "@ui-sdk/react/select";
 import { cn } from "cn";
-import { z } from "zod";
 import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react";
 
 const Select = SelectPrimitive.Select;
@@ -66,7 +65,7 @@ function SelectContent({
       alignItemWithTrigger={alignItemWithTrigger}
       data-align-trigger={alignItemWithTrigger}
       className={cn(
-        "dark relative max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 transition-none duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+        "relative max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 transition-none duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
         className,
       )}
       {...props}
@@ -93,8 +92,6 @@ function SelectItem({
 }: Omit<React.ComponentProps<typeof SelectPrimitive.SelectItem>, "children"> & {
   children?: React.ReactNode;
 }) {
-  const stringChildren = z.string().safeParse(children);
-
   return (
     <SelectPrimitive.SelectItem
       className={cn(
@@ -104,7 +101,8 @@ function SelectItem({
       {...props}
     >
       <SelectPrimitive.SelectItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
-        {stringChildren.success ? stringChildren.data : () => children}
+        {/* SelectItemText renders text only. Pass anything else as a function so it renders as written. */}
+        {typeof children === "string" ? children : () => children}
       </SelectPrimitive.SelectItemText>
       <SelectPrimitive.SelectItemIndicator className="pointer-events-none absolute right-2 flex size-4 items-center justify-center">
         <CheckIcon className="pointer-events-none" />

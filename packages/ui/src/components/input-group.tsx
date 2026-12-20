@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
@@ -51,22 +53,16 @@ function InputGroupAddon({
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
       onClick={(e) => {
-        if (!(e.target instanceof Element)) {
+        const target = e.target as HTMLElement;
+        if (target.closest("button")) {
           return;
         }
-
-        if (e.target.closest("button")) {
-          return;
-        }
-
         // Popups render in place, so clicks inside one opened from this
         // addon bubble here. Leave them to the popup.
-        const popup = e.target.closest("[popover]");
-
+        const popup = target.closest("[popover]");
         if (popup && e.currentTarget.contains(popup)) {
           return;
         }
-
         e.currentTarget.parentElement?.querySelector("input")?.focus();
       }}
       {...props}

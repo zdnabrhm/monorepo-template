@@ -74,7 +74,7 @@ export function ProfileForm({ name, email }: { name: string; email: string }) {
         </Alert>
       )}
       {success && (
-        <Alert variant="success">
+        <Alert>
           <CheckCircleIcon aria-hidden="true" />
           <AlertTitle>Profile updated</AlertTitle>
         </Alert>

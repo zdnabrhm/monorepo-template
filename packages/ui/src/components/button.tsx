@@ -8,8 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "relative border-primary-border bg-linear-to-b from-primary-start to-primary-end text-primary-foreground shadow-raised inset-shadow-raised after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-white/40 after:mask-[linear-gradient(to_bottom,black,transparent)] hover:brightness-95",
+        default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
           "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -17,7 +16,7 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "relative border-destructive-border bg-linear-to-b from-destructive-start to-destructive-end text-destructive-foreground shadow-raised inset-shadow-raised after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-white/40 after:mask-[linear-gradient(to_bottom,black,transparent)] hover:brightness-95 focus-visible:ring-destructive-border/30",
+          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
