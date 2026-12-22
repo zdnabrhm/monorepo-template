@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { Page, PageHeader } from "@/components/page";
 import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
 import {
@@ -14,7 +15,7 @@ import {
   AlertDialogTitle,
 } from "@monorepo/ui/components/alert-dialog";
 import { deleteTask } from "@/modules/tasks/api";
-import { TaskStatusBadge } from "@/modules/tasks/components/task-status-badge";
+import { TaskStatus } from "@/modules/tasks/components/task-status";
 import { taskKeys, taskQuery } from "@/modules/tasks/queries";
 import type { Task } from "@/modules/tasks/types";
 
@@ -26,21 +27,23 @@ function TaskDetailPage() {
   const { taskId } = Route.useParams();
   const task = useQuery(taskQuery(taskId));
 
+  if (task.isSuccess) {
+    return <TaskDetail task={task.data} />;
+  }
+
   return (
-    <div className="flex min-w-0 flex-1 justify-center p-4 sm:p-6">
+    <Page width="form">
       {task.isPending ? (
         <p className="text-sm text-muted-foreground">Loading task...</p>
-      ) : task.isError ? (
+      ) : (
         <div role="alert" className="flex items-center gap-3 text-sm text-destructive">
           <span>{task.error.message}</span>
           <Button variant="outline" size="sm" onClick={() => void task.refetch()}>
             Retry
           </Button>
         </div>
-      ) : (
-        <TaskDetail task={task.data} />
       )}
-    </div>
+    </Page>
   );
 }
 
@@ -72,28 +75,23 @@ function TaskDetail({ task }: { task: Task }) {
   }
 
   return (
-    <div className="w-full max-w-2xl min-w-0 space-y-8 wrap-anywhere">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-semibold">{task.title}</h1>
-          <TaskStatusBadge status={task.status} />
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <Button
-            render={<Link to="/tasks/$taskId/edit" params={{ taskId: task.id }} search={search} />}
-          >
-            Edit
-          </Button>
-          <Button variant="destructive" onClick={() => setConfirming(true)}>
-            Delete
-          </Button>
-        </div>
-      </div>
+    <Page width="form">
+      <PageHeader title={task.title}>
+        <Button
+          render={<Link to="/tasks/$taskId/edit" params={{ taskId: task.id }} search={search} />}
+        >
+          Edit
+        </Button>
+        <Button variant="outline" onClick={() => setConfirming(true)}>
+          Delete
+        </Button>
+      </PageHeader>
+      <TaskStatus status={task.status} />
       <section className="space-y-2" aria-labelledby="task-description-heading">
         <h2 id="task-description-heading" className="text-sm font-medium text-muted-foreground">
           Description
         </h2>
-        <p className="text-sm leading-6 whitespace-pre-wrap">
+        <p className="text-sm leading-6 wrap-anywhere whitespace-pre-wrap">
           {task.description || <span className="text-muted-foreground">No description</span>}
         </p>
       </section>
@@ -143,6 +141,6 @@ function TaskDetail({ task }: { task: Task }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </Page>
   );
 }

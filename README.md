@@ -29,6 +29,8 @@ Full-stack TypeScript monorepo template using Hono, Drizzle (PostgreSQL), Better
    pnpm dev
    ```
 
+Open `/design-system` in development to see the colors, type sizes, and components.
+
 ## Common commands
 
 - `pnpm dev`: run API and platform dev servers

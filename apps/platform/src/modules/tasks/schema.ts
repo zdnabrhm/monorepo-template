@@ -16,12 +16,14 @@ export const taskErrorSchema = z.object({
 
 export const taskListSearchSchema = z.object({
   search: z.string().catch(""),
-  status: z.enum(["all", "todo", "in_progress", "done"]).catch("all"),
+  status: taskFilterSchema.catch("all"),
   sort: z.enum(["createdAt", "title", "status"]).catch("createdAt"),
   order: z.enum(["asc", "desc"]).catch("desc"),
   page: z.coerce.number().int().positive().catch(1),
   pageSize: z.coerce.number().int().min(1).max(100).catch(10),
 });
+
+export const defaultTaskListParams = taskListSearchSchema.parse({});
 
 export const statusLabels = {
   todo: "To do",

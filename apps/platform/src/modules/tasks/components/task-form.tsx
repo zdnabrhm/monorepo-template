@@ -3,6 +3,7 @@ import { useForm } from "@tanstack/react-form";
 import { useNavigate } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
+import { Page, PageHeader } from "@/components/page";
 import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
 import { Field, FieldError, FieldLabel } from "@monorepo/ui/components/field";
@@ -43,7 +44,11 @@ export function TaskForm({ task }: { task?: Task }) {
     onSuccess: async (saved) => {
       queryClient.setQueryData(taskKeys.detail(saved.id), saved);
       await queryClient.invalidateQueries({ queryKey: taskKeys.lists });
-      await navigate({ to: "/tasks", search: (previous) => taskListSearchSchema.parse(previous) });
+      await navigate({
+        to: "/tasks",
+        search: (previous) => taskListSearchSchema.parse(previous),
+        state: task ? {} : { createdTaskId: saved.id },
+      });
     },
   });
 
@@ -66,10 +71,10 @@ export function TaskForm({ task }: { task?: Task }) {
   });
 
   return (
-    <div className="w-full max-w-2xl min-w-0">
-      <h1 className="mb-6 text-2xl font-semibold">{task ? "Edit task" : "New task"}</h1>
+    <Page width="form">
+      <PageHeader title={task ? "Edit task" : "New task"} />
       <form
-        className="grid grid-cols-1 gap-6"
+        className="grid grid-cols-1 gap-5"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
@@ -181,6 +186,6 @@ export function TaskForm({ task }: { task?: Task }) {
           )}
         </form.Subscribe>
       </form>
-    </div>
+    </Page>
   );
 }

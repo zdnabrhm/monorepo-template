@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { CheckSquareIcon, HouseIcon, RowsIcon } from "@phosphor-icons/react";
 
 import { NavUser } from "@/components/nav-user";
+import { defaultTaskListParams } from "@/modules/tasks/schema";
 import {
   Sidebar,
   SidebarContent,
@@ -71,14 +72,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
                     onClick={closeMenu}
                     activeOptions={{ includeSearch: false }}
                     to="/tasks"
-                    search={{
-                      search: "",
-                      status: "all",
-                      sort: "createdAt",
-                      order: "desc",
-                      page: 1,
-                      pageSize: 10,
-                    }}
+                    search={defaultTaskListParams}
                   />
                 }
               >

@@ -7,9 +7,5 @@ export const Route = createFileRoute("/_authenticated/tasks/new")({
 });
 
 function NewTaskPage() {
-  return (
-    <div className="flex min-w-0 flex-1 justify-center p-4 sm:p-6">
-      <TaskForm />
-    </div>
-  );
+  return <TaskForm />;
 }
