@@ -66,9 +66,19 @@ function Dashboard() {
         </div>
       ) : (
         <section className="flex flex-col gap-2.5" aria-labelledby="recent-tasks">
-          <h2 id="recent-tasks" className="text-base leading-snug font-semibold">
-            Recent tasks
-          </h2>
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="recent-tasks" className="text-sm font-semibold">
+              Recent tasks
+            </h2>
+            <Button
+              variant="link"
+              size="sm"
+              className="-mr-2.5"
+              render={<Link to="/tasks" search={defaultTaskListParams} />}
+            >
+              View all tasks
+            </Button>
+          </div>
           <TasksTable tasks={recent.data?.items} params={recentParams} />
         </section>
       )}

@@ -28,5 +28,11 @@
 - Follow `@shadcn/lint` rules enforced by `oxlint.config.ts`: no raw colors, no arbitrary Tailwind values, no inline styles, no dynamic class construction, and only layout classes when customizing `@monorepo/ui` components (`shadcn/no-restyle`).
 - Wrap signed-in pages in `Page` and `PageHeader` from `src/components/page.tsx` for shared spacing, widths, and entrance motion.
 - Add new shared components and variants to `src/routes/design-system.tsx`. The page is available in development only.
-- Use `motion-safe:` for new animations, except loading indicators.
+- Use `motion-safe:` for new animations, except loading indicators. Animate a change once, where it happened. Do not animate filtering, sorting, or counting.
+- Use `text-2xl` for page titles, `text-xl` for panel titles, `text-base` for dialog titles, `text-sm` for body text and section titles, `text-2sm` for controls and navigation, and `text-xs` for statuses, dates, and counts. Do not go below 12px.
+- Align page content with the left edge of the top bar. Do not center it.
+- Keep text contrast at 4.5:1 or higher, and control outlines and focus rings at 3:1 or higher. Outline form controls with `border-control`, and use `border-input` only for decorative outlines.
+- Give interactive elements a hit area of at least 24px, or 44px on touch screens. Actions shown on hover must also appear on keyboard focus and stay reachable on touch.
+- Show a metric with its scope, and link it to exactly the records it counts. Keep dashboard lists short, with one link to the full list.
+- Start action labels with a verb. Omit what the context already says.
 - Use `@phosphor-icons/react` for icons and `@tanstack/react-form` / `@tanstack/react-table` for forms and tables.

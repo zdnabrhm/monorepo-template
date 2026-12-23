@@ -10,7 +10,7 @@ const widths = {
 export function Page({ width, children }: { width: keyof typeof widths; children: ReactNode }) {
   return (
     <div className="min-w-0 flex-1 p-4 sm:p-6">
-      <div className={cn("mx-auto flex w-full min-w-0 page-enter flex-col gap-4.5", widths[width])}>
+      <div className={cn("flex w-full min-w-0 page-enter flex-col gap-4.5", widths[width])}>
         {children}
       </div>
     </div>
@@ -20,7 +20,7 @@ export function Page({ width, children }: { width: keyof typeof widths; children
 export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex min-h-7.5 flex-wrap items-center justify-between gap-3">
-      <h1 className="min-w-0 text-2xl leading-tight font-semibold wrap-anywhere">{title}</h1>
+      <h1 className="min-w-0 text-2xl font-semibold wrap-anywhere">{title}</h1>
       {children && <div className="flex shrink-0 items-center gap-2">{children}</div>}
     </div>
   );

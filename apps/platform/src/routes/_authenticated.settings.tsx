@@ -19,7 +19,7 @@ function SettingsPage() {
       <PageHeader title="Settings" />
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="font-medium">Profile</h2>
+          <h2 className="text-sm font-semibold">Profile</h2>
           <p className="text-sm text-muted-foreground">Email changes take effect immediately.</p>
         </div>
         <ProfileForm name={user.name} email={user.email} />
@@ -27,7 +27,7 @@ function SettingsPage() {
       <Separator />
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="font-medium">Password</h2>
+          <h2 className="text-sm font-semibold">Password</h2>
           <p className="text-sm text-muted-foreground">
             Use 8 to 128 characters. Changing your password signs you out of other sessions.
           </p>

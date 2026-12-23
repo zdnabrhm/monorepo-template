@@ -34,18 +34,22 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
   const setStatus = useSetTaskStatus();
   const [completedIds, setCompletedIds] = useState<ReadonlySet<string>>(new Set());
 
-  function toggle(task: Task, done: boolean) {
+  function setCompleted(taskId: string, completed: boolean) {
     setCompletedIds((previous) => {
       const next = new Set(previous);
 
-      if (done) {
-        next.add(task.id);
+      if (completed) {
+        next.add(taskId);
       } else {
-        next.delete(task.id);
+        next.delete(taskId);
       }
 
       return next;
     });
+  }
+
+  function toggle(task: Task, done: boolean) {
+    setCompleted(task.id, done);
     setStatus.mutate({ task, status: done ? "done" : "todo" });
   }
 
@@ -147,7 +151,7 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
               <TableRow
                 key={index}
                 aria-hidden="true"
-                className="h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10"
+                className="h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
               >
                 <TableCell className="max-sm:row-span-2">
                   <Skeleton className="size-4" />
@@ -169,7 +173,12 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
                 key={row.original.id}
                 data-added={row.original.id === createdTaskId ? "" : undefined}
                 data-completed={completedIds.has(row.original.id) ? "" : undefined}
-                className="relative h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10"
+                onAnimationEnd={(event) => {
+                  if (event.animationName === "wash-completed") {
+                    setCompleted(row.original.id, false);
+                  }
+                }}
+                className="relative h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
               >
                 {row.getAllCells().map((cell) => (
                   <TableCell

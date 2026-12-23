@@ -8,7 +8,7 @@ import { Button } from "@monorepo/ui/components/button";
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react";
 
 const codeBlockVariants = cva(
-  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50 data-[size=sm]:text-xs",
+  "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg text-sm has-[>[data-slot=code-block-content]:focus-visible]:focus-ring-field data-[size=sm]:text-xs",
   {
     variants: {
       variant: {

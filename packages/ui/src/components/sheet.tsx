@@ -95,7 +95,7 @@ function SheetTitle({
 }: React.ComponentProps<typeof SheetPrimitive.DialogTitle>) {
   return (
     <SheetPrimitive.DialogTitle
-      className={cn("font-heading font-medium text-foreground", className)}
+      className={cn("font-heading text-base leading-snug font-semibold text-foreground", className)}
       {...props}
     />
   );

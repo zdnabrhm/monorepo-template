@@ -61,6 +61,7 @@ const colors = [
   { name: "accent", className: "bg-accent" },
   { name: "border", className: "bg-border" },
   { name: "input", className: "bg-input" },
+  { name: "control", className: "bg-control" },
   { name: "muted-foreground", className: "bg-muted-foreground" },
   { name: "foreground", className: "bg-foreground" },
   { name: "primary", className: "bg-primary" },
@@ -74,9 +75,10 @@ const colors = [
 const typeScale = [
   { name: "text-2xl", use: "Page title", className: "text-2xl font-semibold" },
   { name: "text-xl", use: "Panel title", className: "text-xl font-semibold" },
-  { name: "text-base", use: "Section title", className: "text-base font-semibold" },
-  { name: "text-sm", use: "Body and table rows", className: "text-sm" },
-  { name: "text-xs", use: "Controls, labels, and dates", className: "text-xs" },
+  { name: "text-base", use: "Dialog title", className: "text-base font-semibold" },
+  { name: "text-sm", use: "Body, table rows, and section titles", className: "text-sm" },
+  { name: "text-2sm", use: "Buttons, tabs, and navigation", className: "text-2sm font-medium" },
+  { name: "text-xs", use: "Statuses, dates, and counts", className: "text-xs" },
 ];
 
 const buttonVariants = ["default", "outline", "secondary", "ghost", "destructive", "link"] as const;
@@ -287,7 +289,7 @@ function DesignSystemPage() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3 border-t pt-4.5">
-      <h2 className="text-base font-semibold">{title}</h2>
+      <h2 className="text-sm font-semibold">{title}</h2>
       {children}
     </section>
   );

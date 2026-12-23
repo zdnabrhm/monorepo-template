@@ -13,6 +13,7 @@
 - `packages/ui` is the sole boundary for shadcn/ui components, Base UI primitives, and `@ui-sdk/*`.
 - Export components directly via `./components/*`, hooks via `./hooks/*`, utilities via `./lib/*`, and styles via `./globals.css`. Do not add barrel files.
 - Keep theme tokens and semantic color variables in `packages/ui/src/styles/globals.css` so apps never need raw color values. Motion durations, easing, and keyframes live there too.
+- Use the shared `focus-ring`, `focus-ring-field`, `focus-ring-inset`, and `touch-target` utilities from `globals.css` instead of writing focus or touch styles per component. `touch-target` needs a positioned element and uses its `::before`.
 - Components are intentionally customized (see `docs/decision/0003-customized-ui-design-system.md`). When updating one from shadcn/ui, merge the changes instead of overwriting the file.
 - `oxlint.config.ts` and `.oxfmtrc.json` ignore `packages/ui/src/**` to avoid lint and formatting churn in shadcn-based components; do not extend that ignore pattern to `apps/*`.
 

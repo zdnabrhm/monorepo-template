@@ -162,7 +162,7 @@ function DrawerTitle({
 }: React.ComponentProps<typeof DrawerPrimitive.DrawerTitle>) {
   return (
     <DrawerPrimitive.DrawerTitle
-      className={cn("font-heading font-medium text-foreground", className)}
+      className={cn("font-heading text-base leading-snug font-semibold text-foreground", className)}
       {...props}
     />
   );

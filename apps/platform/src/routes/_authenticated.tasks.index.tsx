@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useForm } from "@tanstack/react-form";
 import { useDebouncer } from "@tanstack/react-pacer";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -31,11 +30,6 @@ function TasksPage() {
   const navigate = Route.useNavigate();
   const form = useForm({ defaultValues: { search: params.search } });
   const tasks = useQuery({ ...tasksQuery(params), placeholderData: keepPreviousData });
-  const [shownStatus, setShownStatus] = useState(params.status);
-
-  if (!tasks.isPlaceholderData && shownStatus !== params.status) {
-    setShownStatus(params.status);
-  }
 
   const changeSearch = useDebouncer(
     (search: string) => {
@@ -128,16 +122,14 @@ function TasksPage() {
           </Button>
         </div>
       ) : (
-        <>
-          <div key={shownStatus} className="motion-safe:animate-view">
-            <TasksTable
-              tasks={tasks.data?.items}
-              params={params}
-              onSort={sort}
-              onClearFilters={clearFilters}
-              updating={tasks.isPlaceholderData}
-            />
-          </div>
+        <div className="flex flex-col gap-4.5">
+          <TasksTable
+            tasks={tasks.data?.items}
+            params={params}
+            onSort={sort}
+            onClearFilters={clearFilters}
+            updating={tasks.isPlaceholderData}
+          />
           {total > 0 && (
             <nav
               aria-label="Task pagination"
@@ -173,7 +165,7 @@ function TasksPage() {
               )}
             </nav>
           )}
-        </>
+        </div>
       )}
     </Page>
   );
