@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { createColumnHelper, tableFeatures, useTable } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon } from "@phosphor-icons/react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
+import { Checkbox } from "@monorepo/ui/components/checkbox";
 import { Skeleton } from "@monorepo/ui/components/skeleton";
 import { Button } from "@monorepo/ui/components/button";
 import {
@@ -11,8 +13,9 @@ import {
   TableHeader,
   TableRow,
 } from "@monorepo/ui/components/table";
+import { useSetTaskStatus } from "../hooks/use-set-task-status";
 import type { Task, TaskListParams } from "../types";
-import { TaskStatusBadge } from "./task-status-badge";
+import { TaskStatus } from "./task-status";
 
 const features = tableFeatures({});
 
@@ -20,15 +23,52 @@ const helper = createColumnHelper<typeof features, Task>();
 
 type Props = {
   tasks: Array<Task> | undefined;
-  updating: boolean;
-  onClearFilters: () => void;
+  updating?: boolean;
+  onClearFilters?: () => void;
   params: TaskListParams;
-  onSort: (sort: TaskListParams["sort"]) => void;
+  onSort?: (sort: TaskListParams["sort"]) => void;
 };
 
-export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: Props) {
+export function TasksTable({ tasks, params, onSort, updating = false, onClearFilters }: Props) {
+  const createdTaskId = useLocation({ select: (location) => location.state.createdTaskId });
+  const setStatus = useSetTaskStatus();
+  const [completedIds, setCompletedIds] = useState<ReadonlySet<string>>(new Set());
+
+  function setCompleted(taskId: string, completed: boolean) {
+    setCompletedIds((previous) => {
+      const next = new Set(previous);
+
+      if (completed) {
+        next.add(taskId);
+      } else {
+        next.delete(taskId);
+      }
+
+      return next;
+    });
+  }
+
+  function toggle(task: Task, done: boolean) {
+    setCompleted(task.id, done);
+    setStatus.mutate({ task, status: done ? "done" : "todo" });
+  }
+
   const filtered = params.status !== "all" || params.search.trim() !== "";
   const columns = helper.columns([
+    helper.display({
+      id: "complete",
+      header: () => <span className="sr-only">Complete</span>,
+      cell: ({ row }) => (
+        <div className="relative z-10 flex">
+          <Checkbox
+            variant="round"
+            aria-label={`Complete ${row.original.title}`}
+            checked={row.original.status === "done"}
+            onCheckedChange={(checked) => toggle(row.original, checked === true)}
+          />
+        </div>
+      ),
+    }),
     helper.accessor("title", {
       header: () => <SortButton name="Title" column="title" params={params} onSort={onSort} />,
       cell: ({ row }) => (
@@ -36,16 +76,27 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
           to="/tasks/$taskId"
           params={{ taskId: row.original.id }}
           search={params}
-          className="block font-medium after:absolute after:inset-0 focus-visible:outline-2"
+          className="block after:absolute after:inset-0 after:-outline-offset-2 focus-visible:outline-none focus-visible:after:outline-2"
           title={row.original.title}
         >
-          <span className="block truncate">{row.original.title}</span>
+          <span
+            className="block truncate data-done:text-muted-foreground"
+            data-done={row.original.status === "done" ? "" : undefined}
+          >
+            {row.original.status === "done" ? (
+              <span className="strike-line group-data-completed/row:motion-safe:animate-strike">
+                {row.original.title}
+              </span>
+            ) : (
+              row.original.title
+            )}
+          </span>
         </Link>
       ),
     }),
     helper.accessor("status", {
       header: () => <SortButton name="Status" column="status" params={params} onSort={onSort} />,
-      cell: ({ row }) => <TaskStatusBadge status={row.original.status} />,
+      cell: ({ row }) => <TaskStatus status={row.original.status} />,
     }),
     helper.accessor("createdAt", {
       header: () => (
@@ -54,7 +105,7 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
       cell: ({ row }) => (
         <time
           dateTime={row.original.createdAt}
-          className="max-sm:text-xs max-sm:text-muted-foreground"
+          className="text-xs text-muted-foreground tabular-nums"
         >
           {new Date(row.original.createdAt).toLocaleDateString()}
         </time>
@@ -65,9 +116,10 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
   const table = useTable({ features, columns, data: tasks ?? [] });
 
   return (
-    <div className="overflow-hidden rounded-md border">
+    <div className="overflow-hidden rounded-lg border">
       <Table className="table-fixed max-sm:block" aria-label="Tasks" aria-busy={!tasks || updating}>
         <colgroup className="max-sm:hidden">
+          <col className="w-10" />
           <col />
           <col className="w-32" />
           <col className="w-28" />
@@ -78,7 +130,7 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
               {group.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="max-sm:flex max-sm:items-center"
+                  className="max-sm:flex max-sm:items-center max-sm:first:hidden"
                   aria-sort={
                     header.column.id === params.sort
                       ? params.order === "asc"
@@ -99,16 +151,19 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
               <TableRow
                 key={index}
                 aria-hidden="true"
-                className="h-16 max-sm:grid max-sm:grid-cols-2 max-sm:grid-rows-2 max-sm:items-center sm:h-10"
+                className="h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
               >
-                <TableCell className="max-sm:col-span-2">
+                <TableCell className="max-sm:row-span-2">
+                  <Skeleton className="size-4" />
+                </TableCell>
+                <TableCell className="max-sm:col-span-7">
                   <Skeleton className="h-4 w-3/4" />
                 </TableCell>
-                <TableCell>
-                  <Skeleton className="h-5 w-16" />
-                </TableCell>
-                <TableCell className="max-sm:justify-self-end">
+                <TableCell className="max-sm:col-span-4">
                   <Skeleton className="h-4 w-20" />
+                </TableCell>
+                <TableCell className="max-sm:col-span-3 max-sm:justify-self-end">
+                  <Skeleton className="h-4 w-16" />
                 </TableCell>
               </TableRow>
             ))
@@ -116,12 +171,19 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
             table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.original.id}
-                className="relative h-16 max-sm:grid max-sm:grid-cols-2 max-sm:grid-rows-2 max-sm:items-center sm:h-10"
+                data-added={row.original.id === createdTaskId ? "" : undefined}
+                data-completed={completedIds.has(row.original.id) ? "" : undefined}
+                onAnimationEnd={(event) => {
+                  if (event.animationName === "wash-completed") {
+                    setCompleted(row.original.id, false);
+                  }
+                }}
+                className="relative h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
               >
                 {row.getAllCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className="max-sm:first:col-span-2 max-sm:last:justify-self-end"
+                    className="max-sm:first:row-span-2 max-sm:last:justify-self-end max-sm:nth-2:col-span-7 max-sm:nth-3:col-span-4 max-sm:nth-4:col-span-3"
                   >
                     <table.FlexRender cell={cell} />
                   </TableCell>
@@ -131,14 +193,14 @@ export function TasksTable({ tasks, params, onSort, updating, onClearFilters }: 
           ) : (
             <TableRow className="max-sm:block">
               <TableCell
-                colSpan={3}
+                colSpan={4}
                 className="h-24 text-center max-sm:grid max-sm:place-items-center"
               >
                 <div className="flex flex-col items-center gap-1 whitespace-normal">
                   <span role="status" className="text-muted-foreground">
                     {filtered ? "No tasks match these filters." : "No tasks yet."}
                   </span>
-                  {filtered && (
+                  {filtered && onClearFilters && (
                     <Button variant="link" size="sm" onClick={onClearFilters}>
                       Clear filters
                     </Button>
@@ -164,11 +226,15 @@ function SortButton({
   params: TaskListParams;
   onSort: Props["onSort"];
 }) {
+  if (!onSort) {
+    return name;
+  }
+
   const sorted = params.sort === column;
   const Icon = params.order === "asc" ? ArrowUpIcon : ArrowDownIcon;
 
   return (
-    <Button variant="ghost" size="sm" className="-ml-3" onClick={() => onSort(column)}>
+    <Button variant="ghost" size="sm" className="-ml-2.5" onClick={() => onSort(column)}>
       {name}
       <span aria-hidden="true" className="size-4">
         {sorted && <Icon className="size-4" weight="bold" />}

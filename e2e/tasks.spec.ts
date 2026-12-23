@@ -105,3 +105,111 @@ test("creates, searches, navigates via breadcrumbs, edits, and deletes a task", 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page.getByRole("link", { name: "Prepare release notes" })).toBeVisible();
 });
+
+test("completes a task from a filtered list and updates the dashboard counts", async ({ page }) => {
+  await signUp(page, {
+    name: "Alice",
+    email: "alice@example.com",
+    password: "password123",
+  });
+
+  await page.getByRole("link", { name: "New task" }).click();
+  await page.getByLabel("Title").fill("Water the plants");
+  await page.getByRole("button", { name: "Save task" }).click();
+
+  await page.getByRole("group", { name: "Filter by status" }).getByText("To do").click();
+  await expect(page).toHaveURL(/status=todo/);
+
+  const checkbox = page.getByRole("checkbox", { name: "Complete Water the plants" });
+  await checkbox.click();
+  await expect(checkbox).toBeChecked();
+  await expect(page).toHaveURL(/\/tasks\?/);
+
+  await page.getByRole("link", { name: "Dashboard" }).click();
+  await expect(page.getByRole("link", { name: "To do 0" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Done 1" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Done 1" }).click();
+  await expect(checkbox).toBeChecked();
+
+  await page.getByRole("link", { name: "Dashboard" }).click();
+  await page.getByRole("link", { name: "View all tasks" }).click();
+  await expect(page).toHaveURL(/status=all/);
+  await expect(checkbox).toBeChecked();
+});
+
+test("does not animate the list when the status filter changes", async ({ page }) => {
+  await signUp(page, {
+    name: "Alice",
+    email: "alice@example.com",
+    password: "password123",
+  });
+
+  await page.getByRole("link", { name: "New task" }).click();
+  await page.getByLabel("Title").fill("Water the plants");
+  await page.getByRole("button", { name: "Save task" }).click();
+
+  const checkbox = page.getByRole("checkbox", { name: "Complete Water the plants" });
+  await checkbox.click();
+  await expect(checkbox).toBeChecked();
+
+  const runningAnimations = () =>
+    page.evaluate(
+      () => document.getAnimations().filter((animation) => "animationName" in animation).length,
+    );
+  await expect.poll(runningAnimations).toBe(0);
+
+  await page.evaluate(() => {
+    document.addEventListener("animationstart", (event) => {
+      document.body.dataset.animations = `${document.body.dataset.animations ?? ""} ${event.animationName}`;
+    });
+  });
+
+  const filter = page.getByRole("group", { name: "Filter by status" });
+  await filter.getByText("To do").click();
+  await expect(page.getByText("No tasks match these filters.")).toBeVisible();
+  await filter.getByText("Done").click();
+  await expect(checkbox).toBeChecked();
+
+  await expect.poll(runningAnimations).toBe(0);
+  await expect(page.locator("body")).not.toHaveAttribute("data-animations");
+});
+
+test("restores a task when completing it fails", async ({ page }) => {
+  await signUp(page, {
+    name: "Alice",
+    email: "alice@example.com",
+    password: "password123",
+  });
+
+  await page.getByRole("link", { name: "New task" }).click();
+  await page.getByLabel("Title").fill("Water the plants");
+  await page.getByRole("button", { name: "Save task" }).click();
+
+  await page.route("**/tasks/*", (route) =>
+    route.request().method() === "PATCH" ? route.abort() : route.continue(),
+  );
+
+  const checkbox = page.getByRole("checkbox", { name: "Complete Water the plants" });
+  await checkbox.click();
+  await expect(page.getByRole("region").getByText(/fetch/i)).toBeVisible();
+  await expect(checkbox).not.toBeChecked();
+});
+
+test("keeps the chosen theme after a reload", async ({ page }) => {
+  await signUp(page, {
+    name: "Alice",
+    email: "alice@example.com",
+    password: "password123",
+  });
+
+  const root = page.locator("html");
+  await expect(root).not.toHaveClass(/dark/);
+
+  await page.getByRole("button", { name: /alice@example\.com/ }).click();
+  await page.getByRole("menuitemradio", { name: "Dark" }).click();
+  await expect(root).toHaveClass(/dark/);
+
+  await page.reload();
+  await expect(root).toHaveClass(/dark/);
+});

@@ -71,7 +71,7 @@ export async function createTask(input: TaskInput) {
   return response.json();
 }
 
-export async function updateTask(id: string, input: TaskInput) {
+export async function updateTask(id: string, input: Partial<TaskInput>) {
   const response = await client.api.tasks[":id"].$patch({ param: { id }, json: input });
 
   if (response.status !== 200) {

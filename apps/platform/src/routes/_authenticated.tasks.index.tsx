@@ -6,21 +6,16 @@ import { Button } from "@monorepo/ui/components/button";
 import { CaretLeftIcon, CaretRightIcon, PlusIcon } from "@phosphor-icons/react";
 import { Spinner } from "@monorepo/ui/components/spinner";
 import { Input } from "@monorepo/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@monorepo/ui/components/select";
+import { ToggleGroup, ToggleGroupItem } from "@monorepo/ui/components/toggle-group";
+
+import { Page, PageHeader } from "@/components/page";
 import { TasksTable } from "@/modules/tasks/components/tasks-table";
 import { tasksQuery } from "@/modules/tasks/queries";
 import { taskFilterSchema } from "@/modules/tasks/schema";
 import type { TaskListParams } from "@/modules/tasks/types";
 
 const statusFilters = [
-  { label: "All statuses", value: "all" },
+  { label: "All", value: "all" },
   { label: "To do", value: "todo" },
   { label: "In progress", value: "in_progress" },
   { label: "Done", value: "done" },
@@ -72,22 +67,25 @@ function TasksPage() {
   }
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold">Tasks</h1>
-          {tasks.isFetching && <Spinner aria-label="Loading tasks" />}
-        </div>
+    <Page width="full">
+      <PageHeader
+        title={
+          <span className="flex items-center gap-2">
+            Tasks
+            {tasks.isFetching && <Spinner aria-label="Loading tasks" />}
+          </span>
+        }
+      >
         <Button render={<Link to="/tasks/new" search={params} />}>
           <PlusIcon data-icon="inline-start" />
           New task
         </Button>
-      </div>
-      <div className="flex items-center gap-2">
+      </PageHeader>
+      <div className="flex flex-wrap items-center gap-2">
         <form.Field name="search">
           {(field) => (
             <Input
-              className="min-w-0 flex-1 sm:max-w-xs"
+              className="sm:max-w-xs"
               maxLength={200}
               type="search"
               placeholder="Search tasks"
@@ -101,34 +99,30 @@ function TasksPage() {
             />
           )}
         </form.Field>
-        <Select
-          items={statusFilters}
-          value={params.status}
-          onValueChange={(value) => change({ status: taskFilterSchema.parse(value), page: 1 })}
+        <ToggleGroup
+          aria-label="Filter by status"
+          variant="segmented"
+          spacing={0.5}
+          deselectable={false}
+          value={[params.status]}
+          onValueChange={([value]) => change({ status: taskFilterSchema.parse(value), page: 1 })}
         >
-          <SelectTrigger aria-label="Filter by status" className="w-34 shrink-0 sm:w-40">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {statusFilters.map((filter) => (
-                <SelectItem key={filter.value} value={filter.value}>
-                  {filter.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+          {statusFilters.map((filter) => (
+            <ToggleGroupItem key={filter.value} value={filter.value}>
+              {filter.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </div>
       {tasks.isError ? (
-        <div role="alert" className="flex items-center gap-3 text-sm text-destructive">
+        <div role="alert" className="flex items-center gap-3 text-sm text-error">
           <span>{tasks.error.message}</span>
           <Button variant="outline" size="sm" onClick={() => void tasks.refetch()}>
             Retry
           </Button>
         </div>
       ) : (
-        <>
+        <div className="flex flex-col gap-4.5">
           <TasksTable
             tasks={tasks.data?.items}
             params={params}
@@ -171,8 +165,8 @@ function TasksPage() {
               )}
             </nav>
           )}
-        </>
+        </div>
       )}
-    </div>
+    </Page>
   );
 }

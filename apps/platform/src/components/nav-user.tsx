@@ -6,6 +6,8 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@monorepo/ui/components/dropdown-menu";
@@ -15,9 +17,17 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@monorepo/ui/components/sidebar";
-import { CaretUpDownIcon, GearIcon, SignOutIcon } from "@phosphor-icons/react";
+import {
+  CaretUpDownIcon,
+  DesktopIcon,
+  GearIcon,
+  MoonIcon,
+  SignOutIcon,
+  SunIcon,
+} from "@phosphor-icons/react";
 
 import { authClient } from "@/modules/auth/auth-client";
+import { setTheme, themeSchema, useTheme } from "@/theme";
 
 export function NavUser({
   user,
@@ -30,6 +40,7 @@ export function NavUser({
 }) {
   const { isMobile, setOpenMobile } = useSidebar();
   const router = useRouter();
+  const theme = useTheme();
 
   const initials = user.name
     .split(" ")
@@ -90,7 +101,28 @@ export function NavUser({
                 <GearIcon />
                 Settings
               </DropdownMenuItem>
-              <DropdownMenuSeparator />
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuRadioGroup
+              aria-label="Theme"
+              value={theme}
+              onValueChange={(value) => setTheme(themeSchema.parse(value))}
+            >
+              <DropdownMenuRadioItem value="light">
+                <SunIcon />
+                Light
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="dark">
+                <MoonIcon />
+                Dark
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="system">
+                <DesktopIcon />
+                System
+              </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
               <DropdownMenuItem onSelect={() => void signOut()}>
                 <SignOutIcon />
                 Log out
