@@ -137,7 +137,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
   }
 
   if (type === "error") {
-    icon = <XCircleIcon className="text-destructive" aria-hidden="true" />;
+    icon = <XCircleIcon className="text-error" aria-hidden="true" />;
   }
 
   if (type === "loading") {

@@ -115,7 +115,7 @@ function TasksPage() {
         </ToggleGroup>
       </div>
       {tasks.isError ? (
-        <div role="alert" className="flex items-center gap-3 text-sm text-destructive">
+        <div role="alert" className="flex items-center gap-3 text-sm text-error">
           <span>{tasks.error.message}</span>
           <Button variant="outline" size="sm" onClick={() => void tasks.refetch()}>
             Retry

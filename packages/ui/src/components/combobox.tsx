@@ -76,7 +76,7 @@ function ComboboxInput({
         render={
           <input
             data-slot="input-group-control"
-            className="h-7.5 w-full pointer-coarse:h-11 min-w-0 flex-1 rounded-none border-0 bg-transparent px-2.5 py-1 text-base shadow-none ring-0 transition-[color,box-shadow] outline-none file:h-7 file:text-sm file:font-medium placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-0 aria-invalid:ring-destructive/20 md:text-sm dark:bg-transparent dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+            className="h-7.5 w-full pointer-coarse:h-11 min-w-0 flex-1 rounded-none border-0 bg-transparent px-2.5 py-1 text-base shadow-none ring-0 transition-[color,box-shadow] outline-none file:h-7 file:text-sm file:font-medium placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-error aria-invalid:ring-0 aria-invalid:ring-error/20 md:text-sm dark:bg-transparent dark:aria-invalid:ring-error/40"
           />
         }
         {...props}
@@ -231,7 +231,7 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.ComboboxChips
       className={cn(
-        "flex min-h-7.5 flex-wrap pointer-coarse:min-h-11 items-center gap-1.5 rounded-md border border-control bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:focus-ring-field has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1.5 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+        "flex min-h-7.5 flex-wrap pointer-coarse:min-h-11 items-center gap-1.5 rounded-md border border-control bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:focus-ring-field has-aria-invalid:border-error has-aria-invalid:ring-3 has-aria-invalid:ring-error/20 has-data-[slot=combobox-chip]:px-1.5 dark:bg-input/30 dark:has-aria-invalid:ring-error/40",
         className,
       )}
       {...props}

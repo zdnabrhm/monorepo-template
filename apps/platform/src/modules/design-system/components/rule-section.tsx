@@ -67,7 +67,7 @@ function Pair({ good, bad }: { good: ReactNode; bad: ReactNode }) {
         <ExampleRow>{good}</ExampleRow>
       </div>
       <div className="flex flex-col gap-3">
-        <span className="flex items-center gap-1.5 text-xs font-medium text-destructive">
+        <span className="flex items-center gap-1.5 text-xs font-medium text-error">
           <XIcon aria-hidden="true" weight="bold" />
           Don&apos;t
         </span>

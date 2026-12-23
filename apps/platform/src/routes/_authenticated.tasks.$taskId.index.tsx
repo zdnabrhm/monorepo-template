@@ -36,7 +36,7 @@ function TaskDetailPage() {
       {task.isPending ? (
         <p className="text-sm text-muted-foreground">Loading task...</p>
       ) : (
-        <div role="alert" className="flex items-center gap-3 text-sm text-destructive">
+        <div role="alert" className="flex items-center gap-3 text-sm text-error">
           <span>{task.error.message}</span>
           <Button variant="outline" size="sm" onClick={() => void task.refetch()}>
             Retry
@@ -124,7 +124,7 @@ function TaskDetail({ task }: { task: Task }) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           {deleteError && (
-            <p className="text-sm text-destructive" role="alert">
+            <p className="text-sm text-error" role="alert">
               {deleteError}
             </p>
           )}

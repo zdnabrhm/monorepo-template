@@ -58,7 +58,7 @@ function Dashboard() {
         ))}
       </div>
       {failed ? (
-        <div role="alert" className="flex items-center gap-3 text-sm text-destructive">
+        <div role="alert" className="flex items-center gap-3 text-sm text-error">
           <span>{failed.error?.message}</span>
           <Button variant="outline" size="sm" onClick={retry}>
             Retry

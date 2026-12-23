@@ -26,6 +26,7 @@
 
 - Import primitives from `@monorepo/ui/components/*`. Do not import `@ui-sdk/*`, `@shadcn/react`, or Base UI directly, or render raw native form primitives outside `packages/ui` (`zstack/no-base-ui-outside-ui`, `zstack/no-native-primitives`).
 - Follow `@shadcn/lint` rules enforced by `oxlint.config.ts`: no raw colors, no arbitrary Tailwind values, no inline styles, no dynamic class construction, and only layout classes when customizing `@monorepo/ui` components (`shadcn/no-restyle`).
+- Use `text-link` for links and `text-error` for error text. `primary` and `destructive` are fill colors and are too dark for text in dark mode.
 - Wrap signed-in pages in `Page` and `PageHeader` from `src/components/page.tsx` for shared spacing, widths, and entrance motion.
 - Add new shared components and variants to the matching section in `src/modules/design-system/components/`. Add a new section to the `sections` list in `src/routes/design-system.tsx`. Show hover, focus, and pressed states with `StateGrid`. The page is available in development only.
 - Use `motion-safe:` for new animations, except loading indicators. Animate a change once, where it happened. Do not animate filtering, sorting, or counting.

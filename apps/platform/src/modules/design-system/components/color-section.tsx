@@ -90,6 +90,24 @@ const texts: Array<Color> = [
     surface: "background",
     minimum: 4.5,
   },
+  {
+    name: "link",
+    use: "Links",
+    utility: "text-link",
+    swatch: "bg-background text-link",
+    text: "link",
+    surface: "background",
+    minimum: 4.5,
+  },
+  {
+    name: "error",
+    use: "Errors, field outlines",
+    utility: "text-error",
+    swatch: "bg-background text-error",
+    text: "error",
+    surface: "background",
+    minimum: 4.5,
+  },
 ];
 
 const actions: Array<Color> = [
@@ -122,7 +140,7 @@ const actions: Array<Color> = [
   },
   {
     name: "destructive",
-    use: "Delete, errors",
+    use: "Delete button",
     utility: "bg-destructive",
     swatch: "bg-destructive text-destructive-foreground",
     text: "destructive-foreground",
@@ -290,7 +308,7 @@ function Swatch({ color, sample }: { color: Color; sample: boolean }) {
       <div className="flex flex-wrap justify-between gap-x-2 text-xs text-muted-foreground">
         <span>{color.use}</span>
         {failing ? (
-          <span className="flex items-center gap-1 text-destructive tabular-nums">
+          <span className="flex items-center gap-1 text-error tabular-nums">
             <WarningIcon aria-hidden="true" weight="bold" />
             {formatRatio(ratio)}, needs {color.minimum}
           </span>
