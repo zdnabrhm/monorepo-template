@@ -14,6 +14,7 @@ export default defineConfig({
   ignorePatterns: [
     ...cloudflareIgnorePatterns,
     "**/dist/**",
+    "**/dist-e2e/**",
     "**/routeTree.gen.ts",
     "playwright-report/**",
     "test-results/**",
