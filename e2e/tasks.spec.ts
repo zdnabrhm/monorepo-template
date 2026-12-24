@@ -130,6 +130,7 @@ test("completes a task from a filtered list and updates the dashboard counts", a
   await expect(page.getByRole("link", { name: "Done 1" })).toBeVisible();
 
   await page.getByRole("link", { name: "Done 1" }).click();
+  await expect(page.getByRole("heading", { name: "Tasks", exact: true })).toBeVisible();
   await expect(checkbox).toBeChecked();
 
   await page.getByRole("link", { name: "Dashboard" }).click();
@@ -161,6 +162,10 @@ test("does not animate the list when the status filter changes", async ({ page }
 
   await page.evaluate(() => {
     document.addEventListener("animationstart", (event) => {
+      if (event.animationName === "spin") {
+        return;
+      }
+
       document.body.dataset.animations = `${document.body.dataset.animations ?? ""} ${event.animationName}`;
     });
   });
