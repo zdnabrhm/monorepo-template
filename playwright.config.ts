@@ -8,6 +8,8 @@ const apiPort = 8001;
 const platformPort = 3001;
 const apiUrl = `http://localhost:${apiPort}`;
 const platformUrl = `http://localhost:${platformPort}`;
+const platformOutDir = "dist-e2e";
+const vite = "pnpm --filter @monorepo/platform exec vite";
 const testDatabaseUrl = resolveTestDatabaseUrl();
 const betterAuthSecret =
   process.env.BETTER_AUTH_SECRET ?? "test-secret-key-that-is-at-least-32-chars";
@@ -45,7 +47,7 @@ export default defineConfig({
       },
     },
     {
-      command: `pnpm --filter @monorepo/platform exec vite dev --port ${platformPort} --strictPort`,
+      command: `${vite} build --outDir ${platformOutDir} && ${vite} preview --outDir ${platformOutDir} --port ${platformPort} --strictPort`,
       url: platformUrl,
       reuseExistingServer: false,
       env: {
