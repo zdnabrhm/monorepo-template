@@ -154,6 +154,8 @@ test("does not animate the list when the status filter changes", async ({ page }
   await checkbox.click();
   await expect(checkbox).toBeChecked();
 
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+
   const runningAnimations = () =>
     page.evaluate(
       () => document.getAnimations().filter((animation) => "animationName" in animation).length,
