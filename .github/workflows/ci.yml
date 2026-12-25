@@ -22,8 +22,20 @@ jobs:
       TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/monorepo_test
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Detect code changes
+        id: changes
+        run: |
+          code=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git diff --quiet HEAD^1 HEAD -- . ':(exclude)*.md' ':(exclude)docs/**' ':(exclude).agents/**' ':(exclude).claude/**'; then
+            code=false
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
 
       - name: Start Postgres in the background
+        if: steps.changes.outputs.code == 'true'
         run: >-
           nohup docker run --detach --name postgres
           --env POSTGRES_PASSWORD=postgres
@@ -44,15 +56,19 @@ jobs:
         run: pnpm format
 
       - name: Lint
+        if: steps.changes.outputs.code == 'true'
         run: pnpm lint
 
       - name: Typecheck
+        if: steps.changes.outputs.code == 'true'
         run: pnpm typecheck
 
       - name: Build
+        if: steps.changes.outputs.code == 'true'
         run: pnpm build
 
       - name: Wait for Postgres
+        if: steps.changes.outputs.code == 'true'
         run: |
           if ! timeout 60 bash -c 'until pg_isready --host localhost --username postgres; do sleep 1; done'; then
             cat "$RUNNER_TEMP/postgres.log"
@@ -61,12 +77,15 @@ jobs:
           fi
 
       - name: Run API integration tests
+        if: steps.changes.outputs.code == 'true'
         run: pnpm test
 
       - name: Install Playwright Chromium
+        if: steps.changes.outputs.code == 'true'
         run: pnpm exec playwright install --only-shell chromium
 
       - name: Run E2E tests
+        if: steps.changes.outputs.code == 'true'
         run: pnpm test:e2e
 
       - name: Upload Playwright report
