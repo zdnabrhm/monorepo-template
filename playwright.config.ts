@@ -24,7 +24,7 @@ export default defineConfig({
   globalSetup: "./e2e/global-setup.ts",
   use: {
     baseURL: platformUrl,
-    trace: "retain-on-failure",
+    trace: "on-first-retry",
   },
   projects: [
     {
