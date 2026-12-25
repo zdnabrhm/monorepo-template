@@ -24,11 +24,17 @@ Read the relevant docs before proposing changes or editing code:
 
 ## Verification
 
-Run the checks relevant to your changes before finishing:
+Run only the checks your change can affect:
 
-- `pnpm format` (or `pnpm format:fix`)
-- `pnpm lint`
-- `pnpm typecheck`
-- `pnpm test`
-- `pnpm test:e2e`
-- `pnpm build`
+- Docs or skills only: `pnpm format`
+- Any code: `pnpm format:fix`, `pnpm lint`, `pnpm typecheck`
+- `apps/api` or `packages/db`: also `pnpm test`
+- Sign-in, tasks, navigation, or theme behavior: also `pnpm test:e2e`
+- Dependencies, or build and environment config: also `pnpm build`
+
+Keep heavy commands cheap:
+
+- `pnpm test:e2e` is the most expensive check. While iterating, run one test with `pnpm test:e2e -g "<test title>"`, then run the full suite once before finishing.
+- Do not run `pnpm test:e2e`, `pnpm test`, or `pnpm build` at the same time as each other. The two test commands also share one database.
+- Stop the dev servers and browsers you started when you finish.
+- Tests do not require Docker. If it is not running, set `TEST_DATABASE_URL` to any running Postgres, with a database name that ends in `_test`. Do not create a new Postgres cluster.
