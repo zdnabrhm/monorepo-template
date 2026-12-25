@@ -8,7 +8,7 @@ import type { Task, TaskStatus } from "../types";
 
 function writeStatus(queryClient: QueryClient, id: string, status: TaskStatus) {
   queryClient.setQueriesData<Awaited<ReturnType<typeof listTasks>>>(
-    { queryKey: taskKeys.lists },
+    { queryKey: taskKeys.pages },
     (list) =>
       list && {
         ...list,

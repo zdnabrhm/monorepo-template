@@ -303,6 +303,40 @@ describe("tasks API", () => {
     expect(underscoreBody.items.map((item) => item.title)).toEqual(["Fix user_id bug"]);
   });
 
+  it("counts each status for the signed-in user and includes empty statuses", async () => {
+    const unauthenticated = await apiRequest("/api/tasks/counts");
+
+    expect(unauthenticated.status).toBe(401);
+
+    const alice = await createAuthenticatedUser({
+      name: "Alice",
+      email: "alice@example.com",
+      password: "password123",
+    });
+    const bob = await createAuthenticatedUser({
+      name: "Bob",
+      email: "bob@example.com",
+      password: "password123",
+    });
+
+    for (const status of ["todo", "todo", "done"]) {
+      await apiRequest("/api/tasks", {
+        method: "POST",
+        cookie: alice.cookie,
+        json: { title: "Alice task", status },
+      });
+    }
+
+    const aliceCounts = await apiRequest("/api/tasks/counts", { cookie: alice.cookie });
+
+    expect(aliceCounts.status).toBe(200);
+    expect(await aliceCounts.json()).toEqual({ todo: 2, in_progress: 0, done: 1 });
+
+    const bobCounts = await apiRequest("/api/tasks/counts", { cookie: bob.cookie });
+
+    expect(await bobCounts.json()).toEqual({ todo: 0, in_progress: 0, done: 0 });
+  });
+
   it("sorts and paginates tasks with accurate totals", async () => {
     const alice = await createAuthenticatedUser({
       name: "Alice",

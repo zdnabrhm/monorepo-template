@@ -31,6 +31,26 @@ export async function listTasks(userId: string, query: ListTasksQuery) {
   return { items, total: totalRow.value, page, pageSize };
 }
 
+export async function countTasks(userId: string) {
+  const rows = await db
+    .select({ status: task.status, value: count() })
+    .from(task)
+    .where(eq(task.userId, userId))
+    .groupBy(task.status);
+
+  const counts: Record<(typeof task.$inferSelect)["status"], number> = {
+    todo: 0,
+    in_progress: 0,
+    done: 0,
+  };
+
+  for (const row of rows) {
+    counts[row.status] = row.value;
+  }
+
+  return counts;
+}
+
 export async function getTask(userId: string, id: string) {
   const [item] = await db
     .select()

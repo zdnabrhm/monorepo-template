@@ -1,13 +1,12 @@
 import { queryOptions } from "@tanstack/react-query";
-import { getTask, listTasks } from "./api";
-import { defaultTaskListParams } from "./schema";
-import type { TaskListParams, TaskStatus } from "./types";
+import { getTask, getTaskCounts, listTasks } from "./api";
+import type { TaskListParams } from "./types";
 
 export const taskKeys = {
   lists: ["tasks", "list"] as const,
-  list: (params: TaskListParams) => [...taskKeys.lists, params] as const,
-  counts: ["tasks", "list", "count"] as const,
-  count: (status: TaskStatus) => [...taskKeys.counts, status] as const,
+  pages: ["tasks", "list", "page"] as const,
+  list: (params: TaskListParams) => [...taskKeys.pages, params] as const,
+  counts: ["tasks", "list", "counts"] as const,
   detail: (id: string) => ["tasks", id] as const,
 };
 
@@ -15,12 +14,8 @@ export function tasksQuery(params: TaskListParams) {
   return queryOptions({ queryKey: taskKeys.list(params), queryFn: () => listTasks(params) });
 }
 
-export function taskCountQuery(status: TaskStatus) {
-  return queryOptions({
-    queryKey: taskKeys.count(status),
-    queryFn: () => listTasks({ ...defaultTaskListParams, status, pageSize: 1 }),
-    select: (list) => list.total,
-  });
+export function taskCountsQuery() {
+  return queryOptions({ queryKey: taskKeys.counts, queryFn: getTaskCounts });
 }
 
 export function taskQuery(id: string) {

@@ -51,6 +51,16 @@ export async function listTasks(params: TaskListParams) {
   return response.json();
 }
 
+export async function getTaskCounts() {
+  const response = await client.api.tasks.counts.$get();
+
+  if (!response.ok) {
+    return throwRequestError(response);
+  }
+
+  return response.json();
+}
+
 export async function getTask(id: string) {
   const response = await client.api.tasks[":id"].$get({ param: { id } });
 

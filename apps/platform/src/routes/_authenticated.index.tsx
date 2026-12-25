@@ -1,4 +1,4 @@
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { PlusIcon } from "@phosphor-icons/react";
 import { Button } from "@monorepo/ui/components/button";
@@ -6,7 +6,7 @@ import { Skeleton } from "@monorepo/ui/components/skeleton";
 
 import { Page, PageHeader } from "@/components/page";
 import { TasksTable } from "@/modules/tasks/components/tasks-table";
-import { taskCountQuery, tasksQuery } from "@/modules/tasks/queries";
+import { taskCountsQuery, tasksQuery } from "@/modules/tasks/queries";
 import { defaultTaskListParams, statusLabels, taskStatusSchema } from "@/modules/tasks/schema";
 
 const recentParams = { ...defaultTaskListParams, pageSize: 5 };
@@ -19,11 +19,11 @@ export const Route = createFileRoute("/_authenticated/")({
 function Dashboard() {
   const { session } = Route.useRouteContext();
   const recent = useQuery(tasksQuery(recentParams));
-  const counts = useQueries({ queries: taskStatusSchema.options.map(taskCountQuery) });
-  const failed = [recent, ...counts].find((query) => query.isError);
+  const counts = useQuery(taskCountsQuery());
+  const failed = [recent, counts].find((query) => query.isError);
 
   function retry() {
-    for (const query of [recent, ...counts]) {
+    for (const query of [recent, counts]) {
       if (query.isError) {
         void query.refetch();
       }
@@ -39,7 +39,7 @@ function Dashboard() {
         </Button>
       </PageHeader>
       <div className="grid grid-cols-3 divide-x overflow-hidden rounded-lg border">
-        {taskStatusSchema.options.map((status, index) => (
+        {taskStatusSchema.options.map((status) => (
           <Link
             key={status}
             to="/tasks"
@@ -48,11 +48,7 @@ function Dashboard() {
           >
             {statusLabels[status]}
             <span className="flex h-7 items-center text-2xl font-semibold text-foreground tabular-nums">
-              {counts[index]?.isPending ? (
-                <Skeleton className="h-5 w-8" />
-              ) : (
-                (counts[index]?.data ?? "–")
-              )}
+              {counts.isPending ? <Skeleton className="h-5 w-8" /> : (counts.data?.[status] ?? "–")}
             </span>
           </Link>
         ))}
