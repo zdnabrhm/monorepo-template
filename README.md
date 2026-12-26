@@ -31,6 +31,11 @@ Full-stack TypeScript monorepo template using Hono, Drizzle (PostgreSQL), Better
 
 Open `/design-system` to see and try the colors, type sizes, components, and motion.
 
+## Replace the name and logo
+
+- Logo: replace the path in `apps/platform/src/components/product-mark.tsx` and `apps/platform/public/favicon.svg`
+- Name: replace "Monorepo" in `apps/platform/index.html`, `apps/platform/src/components/app-sidebar.tsx`, and `apps/platform/src/modules/auth/components/login-form.tsx`, then update the sign-in heading in `e2e/`
+
 ## Common commands
 
 - `pnpm dev`: run API and platform dev servers

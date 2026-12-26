@@ -1,6 +1,6 @@
-import { RowsIcon } from "@phosphor-icons/react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { ProductMark } from "@/components/product-mark";
 import { LoginForm } from "@/modules/auth/components/login-form";
 import { authClient } from "@/modules/auth/auth-client";
 
@@ -19,9 +19,7 @@ function LoginPage() {
   return (
     <main className="flex min-h-svh justify-center px-6 py-16 sm:items-center">
       <div className="flex w-full max-w-sm flex-col gap-5 sm:max-w-80">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <RowsIcon aria-hidden="true" className="size-4.5" weight="bold" />
-        </div>
+        <ProductMark className="-ml-0.5 size-8" />
         <LoginForm />
       </div>
     </main>

@@ -1,8 +1,9 @@
 import type { ComponentProps } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CheckSquareIcon, HouseIcon, RowsIcon } from "@phosphor-icons/react";
+import { CheckSquareIcon, HouseIcon } from "@phosphor-icons/react";
 
 import { NavUser } from "@/components/nav-user";
+import { ProductMark } from "@/components/product-mark";
 import { defaultTaskListParams } from "@/modules/tasks/schema";
 import {
   Sidebar,
@@ -41,10 +42,8 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
             <SidebarMenuButton
               render={<Link to="/" activeOptions={{ exact: true }} onClick={closeMenu} />}
             >
-              <div className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-sidebar-primary text-sidebar-primary-foreground">
-                <RowsIcon className="size-2.5" weight="bold" />
-              </div>
-              <span className="font-semibold">Platform</span>
+              <ProductMark />
+              <span className="font-semibold">Monorepo</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
