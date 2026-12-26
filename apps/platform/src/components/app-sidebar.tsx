@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { CheckSquareIcon, HouseIcon } from "@phosphor-icons/react";
+import { CheckSquareIcon, HouseIcon, PaletteIcon } from "@phosphor-icons/react";
 
 import { NavUser } from "@/components/nav-user";
 import { ProductMark } from "@/components/product-mark";
@@ -76,6 +76,15 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
               >
                 <CheckSquareIcon />
                 <span>Tasks</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                tooltip="Design system"
+                render={<Link to="/design-system" onClick={closeMenu} />}
+              >
+                <PaletteIcon />
+                <span>Design system</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

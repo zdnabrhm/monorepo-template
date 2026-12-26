@@ -48,9 +48,9 @@ test("keeps sidebar icons in place when it collapses", async ({ page }) => {
 
   const open = await measureSidebar(page);
 
-  expect(open.rows).toHaveLength(4);
-  expect(open.rows.map((row) => row.iconCenter)).toEqual([24, 24, 24, 24]);
-  expect(open.rows.map((row) => row.labelStart)).toEqual([40, 40, 40, 40]);
+  expect(open.rows).toHaveLength(5);
+  expect(open.rows.map((row) => row.iconCenter)).toEqual([24, 24, 24, 24, 24]);
+  expect(open.rows.map((row) => row.labelStart)).toEqual([40, 40, 40, 40, 40]);
   expect(open.rows[0]?.middle).toBe(open.topBarMiddle);
 
   await page.getByRole("main").getByRole("button", { name: "Toggle Sidebar" }).click();
@@ -58,9 +58,22 @@ test("keeps sidebar icons in place when it collapses", async ({ page }) => {
 
   const collapsed = await measureSidebar(page);
 
-  expect(collapsed.rows.map((row) => row.iconCenter)).toEqual([24, 24, 24, 24]);
+  expect(collapsed.rows.map((row) => row.iconCenter)).toEqual([24, 24, 24, 24, 24]);
   expect(collapsed.rows.map((row) => row.middle)).toEqual(open.rows.map((row) => row.middle));
   expect(collapsed.rows.map(({ width, height }) => [width, height])).toEqual(
     open.rows.map(() => [32, 32]),
   );
+});
+
+test("opens the design system from the sidebar and returns to the app", async ({ page }) => {
+  await signUp(page, {
+    name: "Alice",
+    email: "alice@example.com",
+    password: "password123",
+  });
+
+  await page.getByRole("link", { name: "Design system" }).click();
+  await expect(page.getByRole("heading", { name: "Design system", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "Back to app" }).click();
+  await expect(page.getByRole("heading", { name: "Welcome, Alice", level: 1 })).toBeVisible();
 });
