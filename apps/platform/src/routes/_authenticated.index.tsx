@@ -32,7 +32,7 @@ function Dashboard() {
   }
 
   return (
-    <Page width="content">
+    <Page width="full">
       <PageHeader title={`Welcome, ${session.user.name}`}>
         <Button render={<Link to="/tasks/new" search={defaultTaskListParams} />}>
           <PlusIcon data-icon="inline-start" />
