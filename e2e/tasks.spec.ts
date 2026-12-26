@@ -1,22 +1,9 @@
 import { expect, test } from "@playwright/test";
-import type { Page } from "@playwright/test";
 
+import { signUp } from "./helpers/sign-up";
 import { resetTestDatabase, resolveTestDatabaseUrl } from "./helpers/test-db";
 
 const testDatabaseUrl = resolveTestDatabaseUrl();
-
-async function signUp(page: Page, user: { name: string; email: string; password: string }) {
-  await page.goto("/login");
-  await page.getByRole("button", { name: "Sign up" }).click();
-  await expect(page.getByRole("heading", { name: "Create an account" })).toBeVisible();
-
-  await page.getByLabel("Name").fill(user.name);
-  await page.getByLabel("Email").fill(user.email);
-  await page.getByLabel("Password").fill(user.password);
-  await page.getByRole("button", { name: "Sign up" }).click();
-
-  await expect(page).not.toHaveURL(/\/login$/);
-}
 
 test.beforeEach(async () => {
   await resetTestDatabase(testDatabaseUrl);
@@ -213,7 +200,7 @@ test("keeps the chosen theme after a reload", async ({ page }) => {
   const root = page.locator("html");
   await expect(root).not.toHaveClass(/dark/);
 
-  await page.getByRole("button", { name: /alice@example\.com/ }).click();
+  await page.getByRole("button", { name: "Alice" }).click();
   await page.getByRole("menuitemradio", { name: "Dark" }).click();
   await expect(root).toHaveClass(/dark/);
 

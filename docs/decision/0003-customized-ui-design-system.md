@@ -4,9 +4,9 @@
 - **Status:** Accepted
 - **Supersedes:** None
 - **Superseded by:** None
-- **Related:** [0001: Flat routes and module boundaries](./0001-flat-routes-and-module-boundaries.md), [0002: Testing strategy](./0002-testing-strategy.md), [0005: Design system page in production builds](./0005-design-system-page-in-production-builds.md), [0006: Nova component sizes](./0006-nova-component-sizes.md)
+- **Related:** [0001: Flat routes and module boundaries](./0001-flat-routes-and-module-boundaries.md), [0002: Testing strategy](./0002-testing-strategy.md), [0005: Design system page in production builds](./0005-design-system-page-in-production-builds.md), [0006: Nova component sizes](./0006-nova-component-sizes.md), [0007: Sidebar layout tokens](./0007-sidebar-layout-tokens.md)
 
-> **Status note (2026-12-26):** Still accepted, except that the reference page is no longer limited to development. See [0005](./0005-design-system-page-in-production-builds.md). The type and density choices are replaced by [0006](./0006-nova-component-sizes.md).
+> **Status note (2026-12-26):** Still accepted, except that the reference page is no longer limited to development. See [0005](./0005-design-system-page-in-production-builds.md). The type and density choices are replaced by [0006](./0006-nova-component-sizes.md), and the top bar height by [0007](./0007-sidebar-layout-tokens.md).
 
 ## Context
 

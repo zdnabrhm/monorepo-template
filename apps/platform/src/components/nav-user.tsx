@@ -24,6 +24,7 @@ import {
   MoonIcon,
   SignOutIcon,
   SunIcon,
+  UserIcon,
 } from "@phosphor-icons/react";
 
 import { authClient } from "@/modules/auth/auth-client";
@@ -64,16 +65,15 @@ export function NavUser({
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
-            <Avatar>
-              <AvatarImage src={user.image ?? undefined} alt={user.name} />
-              <AvatarFallback>{initials}</AvatarFallback>
+          <DropdownMenuTrigger render={<SidebarMenuButton />}>
+            <Avatar className="size-4">
+              <AvatarImage src={user.image ?? undefined} alt="" />
+              <AvatarFallback>
+                <UserIcon className="size-2.5" weight="bold" />
+              </AvatarFallback>
             </Avatar>
-            <div className="grid min-w-0 flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-xs">{user.email}</span>
-            </div>
-            <CaretUpDownIcon className="ml-auto size-4" />
+            <span className="min-w-0 flex-1 truncate font-medium">{user.name}</span>
+            <CaretUpDownIcon />
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="min-w-56"
