@@ -11,7 +11,7 @@ const toggleVariants = cva(
         default: "bg-transparent",
         outline: "border border-input bg-transparent shadow-xs hover:bg-muted",
         segmented:
-          "rounded-sm text-muted-foreground hover:bg-transparent aria-checked:bg-background aria-checked:text-foreground aria-checked:ring-1 aria-checked:ring-border aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:ring-1 aria-pressed:ring-border",
+          "rounded-sm text-muted-foreground hover:bg-transparent aria-checked:bg-background aria-checked:bg-linear-to-b aria-checked:from-transparent aria-checked:to-(--raised-shade) aria-checked:text-foreground aria-checked:shadow-(--raised-shadow) aria-checked:ring-1 aria-checked:ring-input dark:aria-checked:bg-accent aria-pressed:bg-background aria-pressed:bg-linear-to-b aria-pressed:from-transparent aria-pressed:to-(--raised-shade) aria-pressed:text-foreground aria-pressed:shadow-(--raised-shadow) aria-pressed:ring-1 aria-pressed:ring-input dark:aria-pressed:bg-accent",
       },
       size: {
         default:

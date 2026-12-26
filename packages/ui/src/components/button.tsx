@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default:
           "bg-primary bg-clip-border text-primary-foreground shadow-(--button-shadow) hover:bg-primary-hover active:shadow-(--button-shadow-pressed)",
         outline:
-          "border-input bg-background bg-linear-to-b from-transparent to-(--button-outline-shade) shadow-(--button-outline-shadow) hover:bg-[color-mix(in_oklch,var(--background),var(--muted)_55%)] hover:text-foreground active:shadow-none aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-muted dark:hover:bg-accent dark:aria-expanded:bg-accent",
+          "border-input bg-background bg-linear-to-b from-transparent to-(--raised-shade) shadow-(--raised-shadow) hover:bg-[color-mix(in_oklch,var(--background),var(--muted)_55%)] hover:text-foreground active:shadow-none aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-muted dark:hover:bg-accent dark:aria-expanded:bg-accent",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
