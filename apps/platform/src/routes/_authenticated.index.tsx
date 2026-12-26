@@ -5,9 +5,10 @@ import { Button } from "@monorepo/ui/components/button";
 import { Skeleton } from "@monorepo/ui/components/skeleton";
 
 import { Page, PageHeader } from "@/components/page";
+import { TaskStatus } from "@/modules/tasks/components/task-status";
 import { TasksTable } from "@/modules/tasks/components/tasks-table";
 import { taskCountsQuery, tasksQuery } from "@/modules/tasks/queries";
-import { defaultTaskListParams, statusLabels, taskStatusSchema } from "@/modules/tasks/schema";
+import { defaultTaskListParams, taskStatusSchema } from "@/modules/tasks/schema";
 
 const recentParams = { ...defaultTaskListParams, pageSize: 5 };
 
@@ -38,16 +39,16 @@ function Dashboard() {
           New task
         </Button>
       </PageHeader>
-      <div className="grid grid-cols-3 divide-x overflow-hidden rounded-lg border">
+      <div className="flex divide-x overflow-hidden rounded-lg border">
         {taskStatusSchema.options.map((status) => (
           <Link
             key={status}
             to="/tasks"
             search={{ ...defaultTaskListParams, status }}
-            className="flex flex-col gap-1 px-3.5 py-3 text-xs text-muted-foreground -outline-offset-2 transition-colors hover:bg-muted focus-visible:outline-2"
+            className="flex flex-1 flex-col gap-1 px-3.5 py-3 transition-colors hover:bg-muted focus-visible:focus-ring-inset"
           >
-            {statusLabels[status]}
-            <span className="flex h-7 items-center text-2xl font-semibold text-foreground tabular-nums">
+            <TaskStatus status={status} />
+            <span className="flex h-7 items-center text-2xl font-semibold tabular-nums">
               {counts.isPending ? <Skeleton className="h-5 w-8" /> : (counts.data?.[status] ?? "–")}
             </span>
           </Link>
@@ -61,7 +62,7 @@ function Dashboard() {
           </Button>
         </div>
       ) : (
-        <section className="flex flex-col gap-2.5" aria-labelledby="recent-tasks">
+        <section className="flex flex-col gap-2 pt-1.5" aria-labelledby="recent-tasks">
           <div className="flex items-center justify-between gap-3">
             <h2 id="recent-tasks" className="text-sm font-semibold">
               Recent tasks

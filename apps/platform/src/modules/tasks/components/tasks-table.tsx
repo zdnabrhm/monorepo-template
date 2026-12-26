@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@monorepo/ui/components/table";
+import { cn } from "@monorepo/ui/lib/utils";
 import { useSetTaskStatus } from "../hooks/use-set-task-status";
 import type { Task, TaskListParams } from "../types";
 import { TaskStatus } from "./task-status";
@@ -53,13 +54,14 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
     setStatus.mutate({ task, status: done ? "done" : "todo" });
   }
 
+  const preview = !onSort;
   const filtered = params.status !== "all" || params.search.trim() !== "";
   const columns = helper.columns([
     helper.display({
       id: "complete",
       header: () => <span className="sr-only">Complete</span>,
       cell: ({ row }) => (
-        <div className="relative z-10 flex">
+        <div className={cn("relative z-10 flex", preview && "ml-1.5")}>
           <Checkbox
             variant="round"
             aria-label={`Complete ${row.original.title}`}
@@ -80,7 +82,10 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
           title={row.original.title}
         >
           <span
-            className="block truncate data-done:text-muted-foreground"
+            className={cn(
+              "block truncate data-done:text-muted-foreground",
+              preview && "max-sm:mr-1.5",
+            )}
             data-done={row.original.status === "done" ? "" : undefined}
           >
             {row.original.status === "done" ? (
@@ -100,12 +105,14 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
     }),
     helper.accessor("createdAt", {
       header: () => (
-        <SortButton name="Created" column="createdAt" params={params} onSort={onSort} />
+        <span className={cn(preview && "mr-1.5")}>
+          <SortButton name="Created" column="createdAt" params={params} onSort={onSort} />
+        </span>
       ),
       cell: ({ row }) => (
         <time
           dateTime={row.original.createdAt}
-          className="text-xs text-muted-foreground tabular-nums"
+          className={cn("block text-xs text-muted-foreground tabular-nums", preview && "mr-1.5")}
         >
           {new Date(row.original.createdAt).toLocaleDateString()}
         </time>
@@ -119,18 +126,21 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
     <div className="overflow-hidden rounded-lg border">
       <Table className="table-fixed max-sm:block" aria-label="Tasks" aria-busy={!tasks || updating}>
         <colgroup className="max-sm:hidden">
-          <col className="w-10" />
+          <col className={preview ? "w-12" : "w-10"} />
           <col />
           <col className="w-32" />
           <col className="w-28" />
         </colgroup>
-        <TableHeader className="max-sm:block">
+        <TableHeader className={preview ? "max-sm:sr-only" : "max-sm:block"}>
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id} className="max-sm:flex max-sm:justify-between">
               {group.headers.map((header) => (
                 <TableHead
                   key={header.id}
-                  className="max-sm:flex max-sm:items-center max-sm:first:hidden"
+                  className={cn(
+                    "max-sm:flex max-sm:items-center max-sm:first:hidden",
+                    preview && "last:text-right",
+                  )}
                   aria-sort={
                     header.column.id === params.sort
                       ? params.order === "asc"
@@ -151,19 +161,19 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
               <TableRow
                 key={index}
                 aria-hidden="true"
-                className="h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
+                className="h-16 max-sm:grid max-sm:grid-cols-8 max-sm:content-center max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
               >
                 <TableCell className="max-sm:row-span-2">
-                  <Skeleton className="size-4" />
+                  <Skeleton className={cn("size-4", preview && "ml-1.5")} />
                 </TableCell>
                 <TableCell className="max-sm:col-span-7">
                   <Skeleton className="h-4 w-3/4" />
                 </TableCell>
-                <TableCell className="max-sm:col-span-4">
+                <TableCell className="max-sm:col-span-4 max-sm:-mt-2">
                   <Skeleton className="h-4 w-20" />
                 </TableCell>
-                <TableCell className="max-sm:col-span-3 max-sm:justify-self-end">
-                  <Skeleton className="h-4 w-16" />
+                <TableCell className="max-sm:col-span-3 max-sm:-mt-2 max-sm:justify-self-end">
+                  <Skeleton className={cn("h-4 w-16", preview && "mr-1.5 ml-auto")} />
                 </TableCell>
               </TableRow>
             ))
@@ -178,12 +188,15 @@ export function TasksTable({ tasks, params, onSort, updating = false, onClearFil
                     setCompleted(row.original.id, false);
                   }
                 }}
-                className="relative h-16 max-sm:grid max-sm:grid-cols-8 max-sm:grid-rows-2 max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
+                className="relative h-16 max-sm:grid max-sm:grid-cols-8 max-sm:content-center max-sm:items-center sm:h-10 sm:pointer-coarse:h-11"
               >
                 {row.getAllCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className="max-sm:first:row-span-2 max-sm:last:justify-self-end max-sm:nth-2:col-span-7 max-sm:nth-3:col-span-4 max-sm:nth-4:col-span-3"
+                    className={cn(
+                      "max-sm:first:row-span-2 max-sm:last:justify-self-end max-sm:nth-2:col-span-7 max-sm:nth-3:col-span-4 max-sm:nth-3:-mt-2 max-sm:nth-4:col-span-3 max-sm:nth-4:-mt-2",
+                      preview && "last:text-right",
+                    )}
                   >
                     <table.FlexRender cell={cell} />
                   </TableCell>
