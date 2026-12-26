@@ -1,3 +1,4 @@
+import { RowsIcon } from "@phosphor-icons/react";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { LoginForm } from "@/modules/auth/components/login-form";
@@ -16,8 +17,11 @@ export const Route = createFileRoute("/login")({
 
 function LoginPage() {
   return (
-    <main className="flex min-h-svh items-center justify-center bg-muted p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <main className="flex min-h-svh justify-center px-6 py-16 sm:items-center">
+      <div className="flex w-full max-w-sm flex-col gap-5 sm:max-w-80">
+        <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <RowsIcon aria-hidden="true" className="size-4.5" weight="bold" />
+        </div>
         <LoginForm />
       </div>
     </main>

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { XCircleIcon } from "@phosphor-icons/react";
+import { EyeIcon, EyeSlashIcon, XCircleIcon } from "@phosphor-icons/react";
 import { useForm } from "@tanstack/react-form";
 import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
@@ -7,7 +7,6 @@ import { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@monorepo/ui/components/alert";
 import { PendingLabel } from "@/components/pending-label";
 import { Button } from "@monorepo/ui/components/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@monorepo/ui/components/card";
 import {
   Field,
   FieldDescription,
@@ -16,7 +15,12 @@ import {
   FieldLabel,
 } from "@monorepo/ui/components/field";
 import { Input } from "@monorepo/ui/components/input";
-import { cn } from "@monorepo/ui/lib/utils";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@monorepo/ui/components/input-group";
 
 import { authClient } from "../auth-client";
 
@@ -33,10 +37,11 @@ const signUpSchema = signInSchema.extend({
   password: z.string().min(8, "Password must be at least 8 characters."),
 });
 
-export function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
+export function LoginForm() {
   const navigate = useNavigate();
   const [mode, setMode] = React.useState<AuthMode>("sign-in");
   const [authError, setAuthError] = React.useState<string>();
+  const [showPassword, setShowPassword] = React.useState(false);
   const isSignUp = mode === "sign-up";
 
   const form = useForm({
@@ -74,145 +79,163 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
 
   function changeMode() {
     setAuthError(undefined);
+    setShowPassword(false);
     form.reset();
     setMode(isSignUp ? "sign-in" : "sign-up");
   }
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card>
-        <CardHeader className="text-center">
-          <CardTitle>
-            <h1 className="text-xl">{isSignUp ? "Create an account" : "Welcome back"}</h1>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form
-            noValidate
-            onSubmit={(event) => {
-              event.preventDefault();
-              event.stopPropagation();
-              void form.handleSubmit();
-            }}
-          >
-            {authError && (
-              <Alert variant="destructive" className="mb-6">
-                <XCircleIcon aria-hidden="true" />
-                <AlertTitle>
-                  {isSignUp ? "Unable to create account" : "Unable to sign in"}
-                </AlertTitle>
-                <AlertDescription>{authError}</AlertDescription>
-              </Alert>
-            )}
-            <FieldGroup>
-              {isSignUp && (
-                <form.Field name="name">
-                  {(field) => {
-                    const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+    <div className="flex flex-col gap-6">
+      <h1 className="text-2xl font-semibold">
+        {isSignUp ? "Create an account" : "Sign in to Platform"}
+      </h1>
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          void form.handleSubmit();
+        }}
+      >
+        {authError && (
+          <Alert variant="destructive" className="mb-6">
+            <XCircleIcon aria-hidden="true" />
+            <AlertTitle>{isSignUp ? "Unable to create account" : "Unable to sign in"}</AlertTitle>
+            <AlertDescription>{authError}</AlertDescription>
+          </Alert>
+        )}
+        <FieldGroup>
+          {isSignUp && (
+            <form.Field name="name">
+              {(field) => {
+                const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
-                    return (
-                      <Field data-invalid={isInvalid}>
-                        <FieldLabel htmlFor={field.name}>Name</FieldLabel>
-                        <Input
-                          id={field.name}
-                          name={field.name}
-                          value={field.state.value}
-                          onBlur={field.handleBlur}
-                          onChange={(event) => field.handleChange(event.target.value)}
-                          autoComplete="name"
-                          aria-required="true"
-                          aria-invalid={isInvalid}
-                          aria-describedby={isInvalid ? `${field.name}-error` : undefined}
-                        />
-                        {isInvalid && (
-                          <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
-                        )}
-                      </Field>
-                    );
-                  }}
-                </form.Field>
-              )}
-              <form.Field name="email">
-                {(field) => {
-                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+                return (
+                  <Field data-invalid={isInvalid}>
+                    <FieldLabel htmlFor={field.name}>Name</FieldLabel>
+                    <Input
+                      id={field.name}
+                      name={field.name}
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(event) => field.handleChange(event.target.value)}
+                      autoComplete="name"
+                      autoFocus
+                      aria-required="true"
+                      aria-invalid={isInvalid}
+                      aria-describedby={isInvalid ? `${field.name}-error` : undefined}
+                    />
+                    {isInvalid && (
+                      <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                    )}
+                  </Field>
+                );
+              }}
+            </form.Field>
+          )}
+          <form.Field name="email">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
-                  return (
-                    <Field data-invalid={isInvalid}>
-                      <FieldLabel htmlFor={field.name}>Email</FieldLabel>
-                      <Input
-                        id={field.name}
-                        name={field.name}
-                        type="email"
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(event) => field.handleChange(event.target.value)}
-                        placeholder="you@example.com"
-                        autoComplete="email"
-                        aria-required="true"
-                        aria-invalid={isInvalid}
-                        aria-describedby={isInvalid ? `${field.name}-error` : undefined}
-                      />
-                      {isInvalid && (
-                        <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
-                      )}
-                    </Field>
-                  );
-                }}
-              </form.Field>
-              <form.Field name="password">
-                {(field) => {
-                  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
-
-                  return (
-                    <Field data-invalid={isInvalid}>
-                      <FieldLabel htmlFor={field.name}>Password</FieldLabel>
-                      <Input
-                        id={field.name}
-                        name={field.name}
-                        type="password"
-                        value={field.state.value}
-                        onBlur={field.handleBlur}
-                        onChange={(event) => field.handleChange(event.target.value)}
-                        autoComplete={isSignUp ? "new-password" : "current-password"}
-                        aria-required="true"
-                        aria-invalid={isInvalid}
-                        aria-describedby={isInvalid ? `${field.name}-error` : undefined}
-                      />
-                      {isInvalid && (
-                        <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
-                      )}
-                    </Field>
-                  );
-                }}
-              </form.Field>
-              <Field>
-                <form.Subscribe selector={(state) => state.isSubmitting}>
-                  {(isSubmitting) => (
-                    <>
-                      <Button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
-                        <PendingLabel pending={isSubmitting}>
-                          {isSignUp ? "Sign up" : "Sign in"}
-                        </PendingLabel>
-                      </Button>
-                      <FieldDescription className="text-center">
-                        {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
-                        <Button
-                          type="button"
-                          disabled={isSubmitting}
-                          variant="link"
-                          onClick={changeMode}
-                        >
-                          {isSignUp ? "Sign in" : "Sign up"}
-                        </Button>
-                      </FieldDescription>
-                    </>
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    type="email"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(event) => field.handleChange(event.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    autoFocus
+                    aria-required="true"
+                    aria-invalid={isInvalid}
+                    aria-describedby={isInvalid ? `${field.name}-error` : undefined}
+                  />
+                  {isInvalid && (
+                    <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
                   )}
-                </form.Subscribe>
-              </Field>
-            </FieldGroup>
-          </form>
-        </CardContent>
-      </Card>
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Field name="password">
+            {(field) => {
+              const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                  <InputGroup>
+                    <InputGroupInput
+                      id={field.name}
+                      name={field.name}
+                      type={showPassword ? "text" : "password"}
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(event) => field.handleChange(event.target.value)}
+                      autoComplete={isSignUp ? "new-password" : "current-password"}
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      aria-required="true"
+                      aria-invalid={isInvalid}
+                      aria-describedby={
+                        isInvalid
+                          ? `${field.name}-error`
+                          : isSignUp
+                            ? `${field.name}-hint`
+                            : undefined
+                      }
+                    />
+                    <InputGroupAddon align="inline-end">
+                      <InputGroupButton
+                        size="icon-xs"
+                        aria-label={showPassword ? "Hide password" : "Show password"}
+                        onClick={() => setShowPassword(!showPassword)}
+                      >
+                        {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+                      </InputGroupButton>
+                    </InputGroupAddon>
+                  </InputGroup>
+                  {isSignUp && !isInvalid && (
+                    <FieldDescription id={`${field.name}-hint`}>
+                      At least 8 characters
+                    </FieldDescription>
+                  )}
+                  {isInvalid && (
+                    <FieldError id={`${field.name}-error`} errors={field.state.meta.errors} />
+                  )}
+                </Field>
+              );
+            }}
+          </form.Field>
+          <form.Subscribe selector={(state) => state.isSubmitting}>
+            {(isSubmitting) => (
+              <>
+                <Button type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+                  <PendingLabel pending={isSubmitting}>
+                    {isSignUp ? "Sign up" : "Sign in"}
+                  </PendingLabel>
+                </Button>
+                <p className="text-sm text-muted-foreground">
+                  {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
+                  <Button
+                    type="button"
+                    disabled={isSubmitting}
+                    variant="link"
+                    className="-mx-2.5"
+                    onClick={changeMode}
+                  >
+                    {isSignUp ? "Sign in" : "Sign up"}
+                  </Button>
+                </p>
+              </>
+            )}
+          </form.Subscribe>
+        </FieldGroup>
+      </form>
     </div>
   );
 }
