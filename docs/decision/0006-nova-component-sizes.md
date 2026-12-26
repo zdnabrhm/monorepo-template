@@ -4,7 +4,7 @@
 - **Status:** Accepted
 - **Supersedes:** None
 - **Superseded by:** None
-- **Related:** [0003: Customized UI design system](./0003-customized-ui-design-system.md)
+- **Related:** [0003: Customized UI design system](./0003-customized-ui-design-system.md), [0007: Sidebar layout tokens](./0007-sidebar-layout-tokens.md)
 
 ## Context
 
