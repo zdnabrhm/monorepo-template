@@ -30,10 +30,10 @@
 - Wrap signed-in pages in `Page` and `PageHeader` from `src/components/page.tsx` for shared spacing, widths, and entrance motion.
 - Add new shared components and variants to the matching section in `src/modules/design-system/components/`. Add a new section to the `sections` list in `src/routes/design-system.tsx`. Show hover, focus, and pressed states with `StateGrid`. The page is public in every environment, so do not show private data on it.
 - Use `motion-safe:` for new animations, except loading indicators. Animate a change once, where it happened. Do not animate filtering, sorting, or counting.
-- Use `text-2xl` for page titles, `text-xl` for panel titles, `text-base` for dialog titles, `text-sm` for body text and section titles, `text-2sm` for controls and navigation, and `text-xs` for statuses, dates, and counts. Do not go below 12px.
+- Use `text-2xl` for page titles, `text-xl` for panel titles, `text-base` for dialog titles, `text-sm` for body text, section titles, controls, and navigation, and `text-xs` for statuses, dates, and counts. Do not go below 12px.
 - Align page content with the left edge of the top bar. Do not center it.
 - Keep text contrast at 4.5:1 or higher, and control outlines and focus rings at 3:1 or higher. Outline form controls with `border-control`, and use `border-input` only for decorative outlines.
-- Give interactive elements a hit area of at least 24px, or 44px on touch screens. Actions shown on hover must also appear on keyboard focus and stay reachable on touch.
+- Use the same visible control size for mouse and touch. Give interactive elements a hit area of at least 24px. On touch screens, extend it to 44px with `touch-target` where it does not overlap a neighbor. Text fields and sidebar rows stay at 32px (see `docs/decision/0006-nova-component-sizes.md`). Actions shown on hover must also appear on keyboard focus and stay reachable on touch.
 - Show a metric with its scope, and link it to exactly the records it counts. Keep dashboard lists short, with one link to the full list.
 - Start action labels with a verb. Omit what the context already says.
 - Use `@phosphor-icons/react` for icons and `@tanstack/react-form` / `@tanstack/react-table` for forms and tables.

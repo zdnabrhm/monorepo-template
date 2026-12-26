@@ -19,7 +19,7 @@ export function Page({ width, children }: { width: keyof typeof widths; children
 
 export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
-    <div className="flex min-h-7.5 flex-wrap items-center justify-between gap-3">
+    <div className="flex min-h-8 flex-wrap items-center justify-between gap-3">
       <h1 className="min-w-0 text-2xl font-semibold wrap-anywhere">{title}</h1>
       {children && <div className="flex shrink-0 items-center gap-2">{children}</div>}
     </div>

@@ -55,7 +55,7 @@ export function StateGrid({ label, states, rows }: Props) {
         {rows.map((row) => (
           <TableRow key={row.name}>
             <TableCell>
-              <span className="-ml-3 text-xs text-muted-foreground">{row.name}</span>
+              <span className="-ml-2 text-xs text-muted-foreground">{row.name}</span>
             </TableCell>
             {states.map((state) => (
               <TableCell key={state}>

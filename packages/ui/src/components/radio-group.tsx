@@ -3,7 +3,7 @@ import { Radio, RadioGroup as RadioGroupPrimitive, RadioIndicator } from "@ui-sd
 import { cn } from "cn";
 
 function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive>) {
-  return <RadioGroupPrimitive className={cn("grid w-full gap-3", className)} {...props} />;
+  return <RadioGroupPrimitive className={cn("grid w-full gap-2", className)} {...props} />;
 }
 
 function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Radio>) {

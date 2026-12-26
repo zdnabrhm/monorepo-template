@@ -8,11 +8,7 @@ const steps = [
   { utility: "text-base", use: "Dialog title", className: "text-base leading-snug font-semibold" },
   { utility: "text-sm", use: "Section title", className: "text-sm font-semibold" },
   { utility: "text-sm", use: "Body text and table rows", className: "text-sm" },
-  {
-    utility: "text-2sm",
-    use: "Buttons, tabs, and navigation",
-    className: "text-2sm font-medium",
-  },
+  { utility: "text-sm", use: "Buttons, tabs, and navigation", className: "text-sm font-medium" },
   { utility: "text-xs", use: "Statuses, dates, and counts", className: "text-xs" },
 ];
 
@@ -39,7 +35,7 @@ function TypeStep({ utility, use, className }: (typeof steps)[number]) {
         <span className="flex w-24 items-center justify-between">
           <code>{utility}</code>
           <CodeBlockCopyButton
-            className="-mr-1.25 pointer-coarse:-mr-2"
+            className="-mr-1.5"
             value={utility}
             aria-label={`Copy ${utility}`}
             title={`Copy ${utility}`}

@@ -35,7 +35,7 @@ function InputOTPGroup({
   return (
     <OTPInputPrimitive.OTPInputGroup
       className={cn(
-        "flex items-center rounded-md has-aria-invalid:border-error has-aria-invalid:ring-3 has-aria-invalid:ring-error/20 dark:has-aria-invalid:ring-error/40",
+        "flex items-center rounded-lg has-aria-invalid:border-error has-aria-invalid:ring-3 has-aria-invalid:ring-error/20 dark:has-aria-invalid:ring-error/40",
         className,
       )}
       {...props}
@@ -50,7 +50,7 @@ function InputOTPSlot({
   return (
     <OTPInputPrimitive.OTPInputSlot
       className={cn(
-        "relative flex size-9 items-center justify-center border-y border-r border-control text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md aria-invalid:border-error data-[active=true]:z-10 data-[active=true]:focus-ring-field data-[active=true]:aria-invalid:border-error dark:bg-input/30",
+        "relative flex size-8 items-center justify-center border-y border-r border-control text-sm shadow-xs transition-all outline-none first:rounded-l-lg first:border-l last:rounded-r-lg aria-invalid:border-error data-[active=true]:z-10 data-[active=true]:focus-ring-field data-[active=true]:aria-invalid:border-error dark:bg-input/30",
         className,
       )}
       render={(slotProps, state) => (

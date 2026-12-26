@@ -297,9 +297,9 @@ function Swatch({ color, sample }: { color: Color; sample: boolean }) {
         {sample && <span aria-hidden="true">Aa</span>}
       </div>
       <div className="mt-1.5 flex h-6 items-center justify-between gap-2">
-        <span className="truncate text-2sm font-medium">{color.name}</span>
+        <span className="truncate text-sm font-medium">{color.name}</span>
         <CodeBlockCopyButton
-          className="-mr-1.25 pointer-coarse:-mr-2"
+          className="-mr-1.5"
           value={color.utility}
           aria-label={`Copy ${color.utility}`}
           title={`Copy ${color.utility}`}
