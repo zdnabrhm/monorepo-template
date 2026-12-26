@@ -4,7 +4,7 @@
 - **Status:** Accepted
 - **Supersedes:** None
 - **Superseded by:** None
-- **Related:** [0003: Customized UI design system](./0003-customized-ui-design-system.md), [0007: Sidebar layout tokens](./0007-sidebar-layout-tokens.md)
+- **Related:** [0003: Customized UI design system](./0003-customized-ui-design-system.md), [0007: Sidebar layout tokens](./0007-sidebar-layout-tokens.md), [0008: Raised button style](./0008-raised-button-style.md)
 
 ## Context
 

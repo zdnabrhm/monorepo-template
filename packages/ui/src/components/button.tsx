@@ -8,15 +8,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        default:
+          "bg-primary bg-clip-border text-primary-foreground shadow-(--button-shadow) hover:bg-primary-hover active:shadow-(--button-shadow-pressed)",
         outline:
-          "border-input bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "border-input bg-background bg-linear-to-b from-transparent to-(--button-outline-shade) shadow-(--button-outline-shadow) hover:bg-[color-mix(in_oklch,var(--background),var(--muted)_55%)] hover:text-foreground active:shadow-none aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-muted dark:hover:bg-accent dark:aria-expanded:bg-accent",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--destructive),black_12%)]",
+          "bg-destructive bg-clip-border text-destructive-foreground shadow-(--button-shadow) hover:bg-[color-mix(in_oklab,var(--destructive),black_12%)] active:shadow-(--button-shadow-pressed)",
         link: "text-link underline-offset-4 hover:underline",
       },
       size: {
@@ -33,6 +34,13 @@ const buttonVariants = cva(
         "icon-lg": "size-9",
       },
     },
+    compoundVariants: [
+      {
+        variant: ["default", "destructive"],
+        size: ["xs", "sm", "icon-xs", "icon-sm"],
+        className: "shadow-(--button-shadow-sm)",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",
