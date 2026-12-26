@@ -14,7 +14,7 @@ test("redirects unauthenticated visitors to login and keeps session across reloa
 }) => {
   await page.goto("/tasks");
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to Platform" })).toBeVisible();
 
   await signUp(page, {
     name: "Alice",
