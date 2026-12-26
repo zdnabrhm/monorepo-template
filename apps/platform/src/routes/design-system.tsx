@@ -51,7 +51,7 @@ function DesignSystemPage() {
             <ThemeToggle />
           </div>
         </header>
-        <Page width="content">
+        <Page width="full">
           <PageHeader title="Design system" />
           {sections.map(({ id, title, Content }) => (
             <section
