@@ -15,6 +15,9 @@ const config = defineConfig({
     tanstackRouter({ target: "react", autoCodeSplitting: true }),
     viteReact(),
   ],
+  build: {
+    chunkSizeWarningLimit: 700,
+  },
   server: {
     port: 3000,
   },
