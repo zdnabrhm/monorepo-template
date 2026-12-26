@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("shows and hides the password, and hides it again when switching forms", async ({ page }) => {
   await page.goto("/login");
-  await expect(page.getByRole("heading", { name: "Sign in to Platform" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to Monorepo" })).toBeVisible();
   await expect(page.getByLabel("Email")).toBeFocused();
 
   const password = page.getByLabel("Password", { exact: true });

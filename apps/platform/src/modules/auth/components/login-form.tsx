@@ -87,7 +87,7 @@ export function LoginForm() {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-2xl font-semibold">
-        {isSignUp ? "Create an account" : "Sign in to Platform"}
+        {isSignUp ? "Create an account" : "Sign in to Monorepo"}
       </h1>
       <form
         noValidate
