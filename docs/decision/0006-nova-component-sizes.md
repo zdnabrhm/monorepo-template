@@ -18,7 +18,7 @@ Use the sizes of the shadcn/ui Nova style (`ui-sdk-nova`) in `packages/ui`. This
 - **Text:** Use `text-sm` (14px) for controls and navigation, and remove `text-2sm`. Small buttons and toggles use 12.8px.
 - **Spacing:** Dialogs use 16px padding, popovers use 10px, and menu items use 6px by 4px.
 - **Corners:** Use `rounded-lg` for controls. `--radius` stays at `0.5rem`, so they are 8px instead of the 10px in stock Nova.
-- **Touch:** Keep the visible control size the same. Buttons, selects, tabs, toggles, checkboxes, radios, and switches keep an invisible 44px hit area. Text fields and sidebar rows stay at 32px.
+- **Touch:** Keep the visible control size the same. Buttons, selects, tabs, toggles, checkboxes, radios, and switches keep an invisible 44px hit area. Text fields stay at 32px. Sidebar rows grow to 44px, because they are tapped often and sit too close together for invisible hit areas.
 - **Tables:** Use Nova's 40px header and 8px cell padding. Task rows stay at 40px, or 44px on touch screens so that the hit areas of their checkboxes do not overlap.
 - **Not adopted:** Nova's tinted footer bars in dialogs and cards, and its shadow and disabled styles, because they are not sizes.
 
@@ -30,5 +30,5 @@ Use the sizes of the shadcn/ui Nova style (`ui-sdk-nova`) in `packages/ui`. This
 
 ## Consequences
 
-- **Positive:** Sizes are consistent across mouse and touch, and new components from shadcn/ui match without resizing.
-- **Negative / Trade-offs:** Text fields and sidebar rows are harder to tap than 44px controls. Labels are slightly wider than before.
+- **Positive:** Control sizes are consistent across mouse and touch, apart from sidebar and task rows, and new components from shadcn/ui match without resizing.
+- **Negative / Trade-offs:** Text fields are harder to tap than 44px controls. Labels are slightly wider than before.

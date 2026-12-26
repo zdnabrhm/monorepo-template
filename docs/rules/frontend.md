@@ -33,7 +33,7 @@
 - Use `text-2xl` for page titles, `text-xl` for panel titles, `text-base` for dialog titles, `text-sm` for body text, section titles, controls, and navigation, and `text-xs` for statuses, dates, and counts. Do not go below 12px.
 - Align page content with the left edge of the top bar. Do not center it.
 - Keep text contrast at 4.5:1 or higher, and control outlines and focus rings at 3:1 or higher. Outline form controls with `border-control`, and use `border-input` only for decorative outlines.
-- Use the same visible control size for mouse and touch. Give interactive elements a hit area of at least 24px. On touch screens, extend it to 44px with `touch-target` where it does not overlap a neighbor. Text fields and sidebar rows stay at 32px (see `docs/decision/0006-nova-component-sizes.md`). Actions shown on hover must also appear on keyboard focus and stay reachable on touch.
+- Use the same visible control size for mouse and touch. Give interactive elements a hit area of at least 24px. On touch screens, extend it to 44px with `touch-target` where it does not overlap a neighbor. Text fields stay at 32px, and sidebar rows grow from 32px to 44px on touch (see `docs/decision/0006-nova-component-sizes.md`). Actions shown on hover must also appear on keyboard focus and stay reachable on touch.
 - Show a metric with its scope, and link it to exactly the records it counts. Keep dashboard lists short, with one link to the full list.
 - Start action labels with a verb. Omit what the context already says.
 - Use `@phosphor-icons/react` for icons and `@tanstack/react-form` / `@tanstack/react-table` for forms and tables.
