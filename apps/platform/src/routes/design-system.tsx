@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@monorepo/ui/components/sidebar";
 
 import { Page, PageHeader } from "@/components/page";
@@ -34,11 +34,6 @@ const sections = [
 ];
 
 export const Route = createFileRoute("/design-system")({
-  beforeLoad: () => {
-    if (!import.meta.env.DEV) {
-      throw notFound();
-    }
-  },
   component: DesignSystemPage,
 });
 

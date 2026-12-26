@@ -13,12 +13,31 @@ export function usePinnedStates() {
 }
 
 function pinStates() {
-  for (const style of document.head.querySelectorAll("style[data-vite-dev-id]")) {
-    const css = style.textContent ?? "";
-    const pinned = css.replaceAll(statePattern, ':is(:$1, [data-pinned~="$1"])');
+  for (const sheet of document.styleSheets) {
+    pinRules(sheet.cssRules);
+  }
+}
 
-    if (pinned !== css) {
-      style.textContent = pinned;
+function pinRules(rules: CSSRuleList) {
+  for (const rule of rules) {
+    if (isStyleRule(rule)) {
+      const pinned = rule.selectorText.replaceAll(statePattern, ':is(:$1, [data-pinned~="$1"])');
+
+      if (pinned !== rule.selectorText) {
+        rule.selectorText = pinned;
+      }
+    }
+
+    if (isGroupingRule(rule)) {
+      pinRules(rule.cssRules);
     }
   }
+}
+
+function isStyleRule(rule: CSSRule): rule is CSSStyleRule {
+  return "selectorText" in rule;
+}
+
+function isGroupingRule(rule: CSSRule): rule is CSSGroupingRule {
+  return "cssRules" in rule;
 }
