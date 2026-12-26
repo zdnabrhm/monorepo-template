@@ -21,7 +21,7 @@ export function CurrentSection({ sections }: Props) {
   const activeId = useActiveSection(sections);
 
   return (
-    <span className="text-2sm font-medium md:hidden">
+    <span className="text-sm font-medium md:hidden">
       {sections.find((section) => section.id === activeId)?.title}
     </span>
   );

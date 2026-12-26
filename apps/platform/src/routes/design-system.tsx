@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@monorepo/ui/components/sidebar";
 
 import { Page, PageHeader } from "@/components/page";
@@ -34,11 +34,6 @@ const sections = [
 ];
 
 export const Route = createFileRoute("/design-system")({
-  beforeLoad: () => {
-    if (!import.meta.env.DEV) {
-      throw notFound();
-    }
-  },
   component: DesignSystemPage,
 });
 
@@ -50,13 +45,13 @@ function DesignSystemPage() {
       <SectionNav sections={sections} />
       <SidebarInset className="min-w-0">
         <header className="sticky top-0 z-20 flex h-11.5 shrink-0 items-center gap-3 border-b bg-background px-4 sm:px-6">
-          <SidebarTrigger className="-ml-1.5 pointer-coarse:-ml-2.25" />
+          <SidebarTrigger className="-ml-1.5" />
           <CurrentSection sections={sections} />
           <div className="ml-auto">
             <ThemeToggle />
           </div>
         </header>
-        <Page width="content">
+        <Page width="full">
           <PageHeader title="Design system" />
           {sections.map(({ id, title, Content }) => (
             <section
