@@ -3,7 +3,6 @@ import { cn } from "@monorepo/ui/lib/utils";
 
 const widths = {
   form: "max-w-2xl",
-  content: "max-w-6xl",
   full: "max-w-none",
 };
 
