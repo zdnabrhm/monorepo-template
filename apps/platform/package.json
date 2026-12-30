@@ -18,13 +18,13 @@
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-devtools": "latest",
     "@tanstack/react-form": "^1.33.6",
-    "@tanstack/react-pacer": "^0.24.1",
-    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-pacer": "^0.25.0",
+    "@tanstack/react-query": "^5.109.0",
     "@tanstack/react-router": "latest",
     "@tanstack/react-router-devtools": "latest",
-    "@tanstack/react-table": "^9.3.1",
-    "better-auth": "1.7.31",
-    "hono": "^5.0.3",
+    "@tanstack/react-table": "^9.3.8",
+    "better-auth": "1.7.32",
+    "hono": "^5.0.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
@@ -32,13 +32,13 @@
   },
   "devDependencies": {
     "@tanstack/devtools-vite": "latest",
-    "@tanstack/router-cli": "^1.168.2",
+    "@tanstack/router-cli": "^1.168.4",
     "@tanstack/router-plugin": "latest",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   }
 }
