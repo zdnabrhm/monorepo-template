@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@monorepo/ui/lib/utils";
 
 const widths = {
-  form: "max-w-2xl",
+  form: "mx-auto max-w-2xl",
   full: "max-w-none",
 };
 
